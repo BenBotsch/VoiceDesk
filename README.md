@@ -1,4 +1,24 @@
+<div align="center">
+
 # VoiceDesk
+
+**A German voice assistant that checks the company's rules before it decides.**
+
+[![CI](https://github.com/BenBotsch/VoiceDesk/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/BenBotsch/VoiceDesk/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
+![FastAPI API](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![Ollama qwen3:8b](https://img.shields.io/badge/Ollama-qwen3:8b-000000?logo=ollama&logoColor=white)
+![faster-whisper small](https://img.shields.io/badge/faster--whisper-small-6f42c1)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[Results](results/test.md) · [Company documents](company/) · [Portfolio](https://portfolio.bennybotsch.workers.dev/en/)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner.svg" alt="Five steps: listen with speech to text in German, understand by filling in a small form, check the order number and postcode, decide by company rules in code, reply with the decision and its sources.">
+</picture>
+
+</div>
 
 A voice assistant for a customer hotline that checks each request against the company's documents
 and orders before it decides. It listens in German, reads the rules, approves or rejects a return, a
@@ -7,7 +27,102 @@ when the documents do not cover the case. Everything runs on one machine, no aud
 
 The company, its documents, its orders and all requests are invented.
 
+## Contents
+
+- [Overview](#overview)
+- [How it works](#how-it-works)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Results](#results)
+  - [Where the rules version fails](#where-the-rules-version-fails) ·
+    [How it was measured](#how-it-was-measured)
+- [Limits](#limits)
+- [Project layout](#project-layout)
+- [Development](#development)
+- [License](#license)
+
+## Overview
+
 ![A return request on the page: the assistant asks whether the item is unused and then approves, with the sections behind each reply](docs/page.png)
+
+| Request | What the assistant does |
+| --- | --- |
+| Return, cancellation, warranty claim | Looks up the order, applies the rules in code, approves or rejects |
+| General question | Answers from the documents and names the sections |
+| Something the documents do not cover | Hands over to a person |
+
+## How it works
+
+```mermaid
+flowchart LR
+    mic["Microphone<br/>or audio file"] --> stt["Speech to text<br/>faster-whisper small"]
+    stt --> form["Form<br/>request, order, item, condition<br/>qwen3:8b, JSON schema"]
+    form --> check["Order lookup<br/>number and postcode must match"]
+    check --> rules["Rules in code"]
+    form -- question --> search["Document search<br/>bge-m3"]
+    search --> answer["Answer from sections<br/>qwen3:8b"]
+    answer --> guard["Guard<br/>sources and numbers"]
+    rules --> reply["Decision, reply, sources"]
+    guard --> reply
+```
+
+- **The language model reads, the code decides.** The model turns the conversation into a small form.
+  The rules of the documents, such as the 30 days for a return, are Python functions in
+  `policy.py`. Each outcome names the sections it comes from.
+- **An order is only visible with its number and its postcode.** Both must appear in the words of the
+  customer, so the model cannot make them up.
+- **Questions are answered from the documents.** The search returns eight sections, and the model
+  must name the ones it used. An answer with an unknown source, without a source or with a number that
+  is not in the sections becomes a handover.
+- **The alternative is measured too.** With `--decider model` the language model gets the sections and
+  the order, writes down its reasoning and decides by itself. This is the usual design of a document
+  chatbot and the comparison for the rules.
+- **The recogniser knows the vocabulary.** Product names and terms such as "Postleitzahl" are passed
+  to it as hints, and a misheard product name is matched to the closest item of the order.
+
+## Installation
+
+You need Git, [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/). The language model
+takes about 6 GB of GPU memory.
+
+```sh
+git clone https://github.com/BenBotsch/VoiceDesk.git
+cd VoiceDesk
+ollama pull qwen3:8b
+ollama pull bge-m3
+uv sync --frozen --group tts
+```
+
+The evaluation with speech also needs a Piper voice in `models/`:
+
+```sh
+uv run python -m piper.download_voices --download-dir models de_DE-thorsten-medium
+```
+
+## Usage
+
+**Ask in the terminal:**
+
+```sh
+uv run voicedesk ask "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
+```
+
+**Talk to it in the browser.** The page has a microphone button and is only reachable from this
+machine:
+
+```sh
+uv run voicedesk serve
+```
+
+**Measure it again.** `--decider` takes `rules` or `model`, `--input` takes `typed`, `clean` or
+`noisy`:
+
+```sh
+uv run voicedesk evaluate --split test --decider rules --input clean
+uv run voicedesk report    # results/*.md from results/*.json
+```
+
+## Results
 
 The same requests were decided in two ways: by rules in code after the language model filled in a
 form, and by the language model alone. Speech comes from a synthetic voice, once clean and once with
@@ -46,58 +161,7 @@ strong noise.
 These cases are from the test set and were left as they are. [results/test.md](results/test.md) lists
 every wrong decision.
 
-## How it works
-
-```mermaid
-flowchart LR
-    mic["Microphone<br/>or audio file"] --> stt["Speech to text<br/>faster-whisper small"]
-    stt --> form["Form<br/>request, order, item, condition<br/>qwen3:8b, JSON schema"]
-    form --> check["Order lookup<br/>number and postcode must match"]
-    check --> rules["Rules in code"]
-    form -- question --> search["Document search<br/>bge-m3"]
-    search --> answer["Answer from sections<br/>qwen3:8b"]
-    answer --> guard["Guard<br/>sources and numbers"]
-    rules --> reply["Decision, reply, sources"]
-    guard --> reply
-```
-
-- **The language model reads, the code decides.** The model turns the conversation into a small form.
-  The rules of the documents, such as the 30 days for a return, are Python functions in
-  `policy.py`. Each outcome names the sections it comes from.
-- **An order is only visible with its number and its postcode.** Both must appear in the words of the
-  customer, so the model cannot make them up.
-- **Questions are answered from the documents.** The search returns eight sections, and the model
-  must name the ones it used. An answer with an unknown source, without a source or with a number that
-  is not in the sections becomes a handover.
-- **The alternative is measured too.** With `--decider model` the language model gets the sections and
-  the order, writes down its reasoning and decides by itself. This is the usual design of a document
-  chatbot and the comparison for the rules.
-- **The recogniser knows the vocabulary.** Product names and terms such as "Postleitzahl" are passed
-  to it as hints, and a misheard product name is matched to the closest item of the order.
-
-## Quick start
-
-Needs [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/). The language model takes
-about 6 GB of GPU memory.
-
-```text
-ollama pull qwen3:8b
-ollama pull bge-m3
-uv sync --group tts
-uv run voicedesk ask "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
-uv run voicedesk serve     # page with a microphone button, only reachable from this machine
-uv run voicedesk evaluate --split test --decider rules --input clean
-uv run voicedesk report    # results/*.md from results/*.json
-uv run pytest
-```
-
-The first evaluation with speech needs a Piper voice in `models/`:
-
-```text
-uv run python -m piper.download_voices --download-dir models de_DE-thorsten-medium
-```
-
-## Evaluation
+### How it was measured
 
 `cases/requests.jsonl` holds 68 requests with the expected decision, the section behind it and, for
 questions, the facts the reply must contain. Prompts and rules were tuned on 19 of them. The other
@@ -106,7 +170,7 @@ questions, the facts the reply must contain. Prompts and rules were tuned on 19 
 For speech, a synthetic voice reads each request. The noisy version adds white noise at a
 signal-to-noise ratio of 5 dB.
 
-## What these numbers do and do not say
+## Limits
 
 - One person wrote the documents, the rules, the prompts and the cases. Real customers phrase things
   in ways that are not in the set.
@@ -121,7 +185,7 @@ signal-to-noise ratio of 5 dB.
 - This is a demo for one machine. It has no login, no phone connection and no storage of
   conversations.
 
-## Layout
+## Project layout
 
 ```text
 company/         invented documents and orders
@@ -131,7 +195,17 @@ results/         one file per run and the tables made from them
 tests/           rules, guard, API, evaluation and speech helpers
 ```
 
-## Licence
+## Development
 
-The code is under the [MIT licence](LICENSE). Piper is under the GPL and runs as a separate program
+```sh
+uv run pytest
+uv run ruff check . && uv run ruff format --check . && uv run mypy
+uv run voicedesk report --check
+```
+
+The rules for contributors and coding agents are in [AGENTS.md](AGENTS.md).
+
+## License
+
+The code is under the [MIT License](LICENSE). Piper is under the GPL and runs as a separate program
 in the optional group `tts`.
