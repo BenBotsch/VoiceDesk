@@ -1,0 +1,140 @@
+import pytest
+
+from voicedesk.agent import Agent, Conversation, numbers, unsupported
+from voicedesk.company import load_orders, load_passages
+from voicedesk.evaluate import TODAY
+from voicedesk.search import Search
+from voicedesk.understand import SCHEMA, join_digits
+
+FORM = {
+    "request": "information",
+    "order_number": None,
+    "postcode": None,
+    "item": None,
+    "condition": "unknown",
+    "cause": "unknown",
+}
+
+
+class Embedder:
+    """Counts a few words, which is enough to rank sections."""
+
+    def embed(self, texts):
+        words = ("rückgabe", "versand", "garantie", "zahlung", "storn")
+        return [[0.1, *(float(t.lower().count(w)) for w in words)] for t in texts]
+
+
+class Model:
+    """Returns the prepared form and the prepared answer."""
+
+    def __init__(self, form, answer=None):
+        self.form, self.answer, self.prompts = FORM | form, answer, []
+
+    def complete(self, system, user, schema):
+        self.prompts.append(user)
+        return self.form if schema is SCHEMA else self.answer
+
+
+def agent(model, decider="rules"):
+    return Agent(model, Search(load_passages(), Embedder()), load_orders(), decider)
+
+
+def test_rules_decide_without_asking_the_model_for_a_decision():
+    form = {"request": "cancel", "order_number": "20455", "postcode": "80331"}
+    model = Model(form)
+    turn = agent(model).answer(Conversation(), "Storniere 2 0 4 5 5, PLZ 80331", TODAY)
+    assert turn.heard == "Storniere 20455, PLZ 80331"
+    assert turn.outcome.decision == "approve"
+    assert len(model.prompts) == 1
+
+
+def test_an_order_number_the_customer_never_said_is_dropped():
+    model = Model({"request": "cancel", "order_number": "20455", "postcode": "80331"})
+    turn = agent(model).answer(Conversation(), "Storniere meine Bestellung", TODAY)
+    assert turn.order is None
+    assert turn.outcome.decision == "clarify"
+
+
+def test_details_from_earlier_messages_count():
+    talk = Conversation()
+    model = Model({"request": "return"})
+    agent(model).answer(talk, "Rückgabe von Bestellung 20417, 24103", TODAY)
+    form = {
+        "request": "return",
+        "order_number": "20417",
+        "postcode": "24103",
+        "condition": "unused",
+    }
+    turn = agent(Model(form)).answer(talk, "Ja, unbenutzt.", TODAY)
+    assert turn.outcome.decision == "approve"
+    assert len(talk.messages) == 4
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        {"decision": "inform", "sources": ["erfunden/1"], "reply": "Ja."},
+        {"decision": "inform", "sources": [], "reply": "Ja."},
+        {"decision": "inform", "sources": ["rueckgabe/1"], "reply": "Sie haben 95 Tage."},
+        {"decision": "approve", "sources": [], "reply": "Ist genehmigt."},
+    ],
+)
+def test_answers_without_evidence_go_to_staff(answer):
+    turn = agent(Model({}, answer)).answer(Conversation(), "Frage zur Rückgabe", TODAY)
+    assert turn.outcome.decision == "handover"
+    assert turn.outcome.reply.startswith("Das kann ich nicht sicher")
+
+
+def test_answers_with_evidence_pass():
+    answer = {"decision": "inform", "sources": ["rueckgabe/1"], "reply": "Sie haben 30 Tage."}
+    turn = agent(Model({}, answer)).answer(Conversation(), "Frage zur Rückgabe", TODAY)
+    assert turn.outcome.decision == "inform"
+    assert turn.outcome.sources == ("rueckgabe/1",)
+
+
+def test_model_as_decider_sees_the_order_but_not_the_postcode():
+    form = {"request": "cancel", "order_number": "20455", "postcode": "80331"}
+    answer = {"decision": "approve", "sources": ["stornierung/1"], "reply": "Storniert."}
+    model = Model(form, answer)
+    turn = agent(model, "model").answer(Conversation(), "20455 stornieren, 80331", TODAY)
+    assert turn.outcome.decision == "approve"
+    assert "Bestellung 20455, Nummer und Postleitzahl sind geprüft" in model.prompts[1]
+    assert '"status": "processing"' in model.prompts[1]
+    assert "2026-12-15" in model.prompts[1]
+
+
+def test_unknown_decider_is_refused():
+    with pytest.raises(ValueError, match="unknown decider"):
+        agent(Model({}), "coin")
+
+
+def test_decisions_may_name_numbers_the_model_worked_out():
+    given = load_passages()[:1]
+    answer = {"decision": "reject", "sources": [given[0].id], "reply": "Seit 54 Tagen."}
+    assert unsupported(answer, given, "") is None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("9,90 Euro bis 12:00 Uhr", {9.9, 12.0}),
+        ("am 7.12.2026", {7.0, 12.0, 2026.0}),
+        ("keine", set()),
+    ],
+)
+def test_numbers(text, expected):
+    assert numbers(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("spoken", "written"),
+    [
+        ("zwei null vier eins sieben", "20417"),
+        ("2-0-4-1-7", "20417"),
+        ("Nummer 20.417", "Nummer 20417"),
+        ("zwei Regale", "zwei Regale"),
+        ("ein zwei Tage", "ein zwei Tage"),
+    ],
+)
+def test_join_digits(spoken, written):
+    assert join_digits(spoken) == written

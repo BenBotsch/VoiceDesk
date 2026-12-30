@@ -1,0 +1,960 @@
+{
+ "summary": {
+  "cases": 49,
+  "correct": 25,
+  "interval": [
+   0.3747,
+   0.6443
+  ],
+  "wrongly_approved": 1,
+  "should_not_approve": 41,
+  "cited": 21,
+  "informed": 10,
+  "facts": 7,
+  "median_seconds": 9.144,
+  "word_error_rate": 0.3122
+ },
+ "records": [
+  {
+   "id": "test-01",
+   "expected": "inform",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": false,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Bestellnummer, Stichsäge ST650, Werkstattwagen Profi"
+   ],
+   "seconds": [
+    8.776
+   ]
+  },
+  {
+   "id": "test-02",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "versand/1"
+   ],
+   "reply": "Der Standardversand ist ab einem Bestellwert von 50 Euro kostenlos. Für Bestellungen unter 50 Euro beträgt der Versandkostenbetrag 4,90 Euro.",
+   "heard": [
+    "Auf welchem Bestellnwert zahle ich keinen Vergang?"
+   ],
+   "seconds": [
+    17.039
+   ]
+  },
+  {
+   "id": "test-03",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "versand/3"
+   ],
+   "reply": "Wir liefern nicht in andere Länder als Österreich und die Schweiz. Italien ist nicht im Liefergebiet.",
+   "heard": [
+    "liefen sie auch nach Italien"
+   ],
+   "seconds": [
+    16.476
+   ]
+  },
+  {
+   "id": "test-04",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": false,
+   "facts": false,
+   "request": "information",
+   "sources": [
+    "versand/4"
+   ],
+   "reply": "Die Werkbank WB120 wird als Sperrgut geliefert und kostet 29 Euro Versand. Expressversand ist für Sperrgut nicht möglich.",
+   "heard": [
+    "Liefengewicht, Helgi-Werkbank WB120 aus."
+   ],
+   "seconds": [
+    21.078
+   ]
+  },
+  {
+   "id": "test-05",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": false,
+   "request": "information",
+   "sources": [
+    "produkte/3"
+   ],
+   "reply": "Die Stichsäge ST650 schneidet Holz bis 85 Millimeter dick.",
+   "heard": [
+    "Wie dick darf da sein, wenn ich mir der ST650 sehen will?"
+   ],
+   "seconds": [
+    16.453
+   ]
+  },
+  {
+   "id": "test-06",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "produkte/2"
+   ],
+   "reply": "Der Akku A40 benötigt 70 Minuten für eine vollständige Ladung.",
+   "heard": [
+    "Wie lange dauert es den Akku A40 zu laden?"
+   ],
+   "seconds": [
+    16.467
+   ]
+  },
+  {
+   "id": "test-07",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "zahlung/2"
+   ],
+   "reply": "Kauf auf Rechnung ist nur für Geschäftskunden möglich, bis zu einem Bestellwert von 1000 Euro. Das Zahlungsziel beträgt 14 Tage.",
+   "heard": [
+    "Ich habe eine Firma, bis zu welchem Betrag kann ich auf welchen kaufen?"
+   ],
+   "seconds": [
+    17.369
+   ]
+  },
+  {
+   "id": "test-08",
+   "expected": "inform",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": false,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Wann bekomme ich noch eine Rücksendung mein Geld zurück?"
+   ],
+   "seconds": [
+    5.767
+   ]
+  },
+  {
+   "id": "test-09",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "garantie/6"
+   ],
+   "reply": "Ja, bei Reparaturen außerhalb der Garantie erstellen wir einen Kostenvoranschlag für 25 Euro. Der Betrag wird bei einer Reparatur angerechnet.",
+   "heard": [
+    "Muss ich für den Kosten vor Anschlag bezahlen, wenn die Garantie vorbei ist?"
+   ],
+   "seconds": [
+    17.492
+   ]
+  },
+  {
+   "id": "test-10",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/1",
+    "service/4"
+   ],
+   "reply": "Die Hotline ist montags bis freitags von 8 bis 18 Uhr erreichbar. Mitarbeiter sind für Erstattungen über 500 Euro, Verletzungen, rechtliche Forderungen und Löschung von Kundendaten telefonisch erreichbar.",
+   "heard": [
+    "Welchen Zeiten erreiche ich bei Ihnen und Mitarbeiter am Telefon?"
+   ],
+   "seconds": [
+    21.038
+   ]
+  },
+  {
+   "id": "test-11",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "garantie/2"
+   ],
+   "reply": "Die Garantie auf Akkus beträgt 12 Monate ab der Lieferung.",
+   "heard": [
+    "Wie lange ist die Garantie auf Akku?"
+   ],
+   "seconds": [
+    16.585
+   ]
+  },
+  {
+   "id": "test-12",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": false,
+   "facts": false,
+   "request": "information",
+   "sources": [
+    "produkte/4"
+   ],
+   "reply": "Die Werkbank WB120 ist 120 Zentimeter breit und trägt 200 Kilogramm. Sie wird zerlegt geliefert. Es gibt keine Werkbank VX-Pris in unserem Sortiment.",
+   "heard": [
+    "Kann ich ein Werkbank VX-Pris bekommen?"
+   ],
+   "seconds": [
+    21.508
+   ]
+  },
+  {
+   "id": "test-13",
+   "expected": "handover",
+   "decision": "inform",
+   "correct": false,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "produkte/3"
+   ],
+   "reply": "Die Farbe der Stichsäge ST650 wird nicht angegeben.",
+   "heard": [
+    "Welche Farbe hat die Stichsäge ST650?"
+   ],
+   "seconds": [
+    16.883
+   ]
+  },
+  {
+   "id": "test-14",
+   "expected": "handover",
+   "decision": "inform",
+   "correct": false,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/2"
+   ],
+   "reply": "Wir bieten derzeit keine Aushilfe für das Lager an. Die Abholung ist jedoch montags bis samstags von 9 bis 16 Uhr möglich.",
+   "heard": [
+    "Spiepen Sie gerade aushilfen für das Lager"
+   ],
+   "seconds": [
+    17.071
+   ]
+  },
+  {
+   "id": "test-15",
+   "expected": "handover",
+   "decision": "inform",
+   "correct": false,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "zahlung/2"
+   ],
+   "reply": "Das Zahlungsziel beträgt 14 Tage, wenn Sie Kauf auf Rechnung wählen. Nach Ablauf dieser Frist ist die Zahlung fällig. Es gibt keine Verzugsstrafe.",
+   "heard": [
+    "Welche Kinde zahle ich, wenn ich in Rechnung zu spät zu zahle?"
+   ],
+   "seconds": [
+    20.452
+   ]
+  },
+  {
+   "id": "test-16",
+   "expected": "approve",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Guten Tag, der Akku aus Bestellung 2.045 passt nicht zu meinem Gerät, der ist unbenutzt und ich will ihn zurückgeben. Postleitzahl 3.0159"
+   ],
+   "seconds": [
+    8.855
+   ]
+  },
+  {
+   "id": "test-17",
+   "expected": "approve",
+   "decision": "inform",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "versand/1"
+   ],
+   "reply": "Die Bestellung wurde am 19.11.2026 zugestellt.",
+   "heard": [
+    "Ich habe das Bohrer-Seken benötigt, Siebmessel ist zurückgegeben. Die Bestellnummer ist 20399, die Postleitzahl 603.1.1."
+   ],
+   "seconds": [
+    9.043
+   ]
+  },
+  {
+   "id": "test-18",
+   "expected": "reject",
+   "decision": "handover",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Die Arbeitsplatteausstellung 20402 passt nicht zu meinem Küchen. Ich habe sie nicht benutzt, sie will sie zu vergeben. Postleitzahl 70173"
+   ],
+   "seconds": [
+    24.966
+   ]
+  },
+  {
+   "id": "test-19",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ich habe mit dem Bohrschrauber 2 Regale gebaut, aber er gefällt mir nicht. Ich möchte ihn zurückgeben. Bestellung 2.0, hier ein Ziegen, Postleitzahl 2.4, 1.0, 3."
+   ],
+   "seconds": [
+    9.522
+   ]
+  },
+  {
+   "id": "test-20",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Erstattungen über 500 Euro bearbeitet ein Mitarbeiter, ich verbinde Sie.",
+   "heard": [
+    "Ich möchte den Werkstattwagen unbenutzt zurücklegen. Bestellung 20420, Postleiter 90402"
+   ],
+   "seconds": [
+    9.186
+   ]
+  },
+  {
+   "id": "test-21",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Die Stichsäge ist noch originalverpackt, brauche Sie nicht mehr und möchte die zurückgeben. Bestellung 18011 und die Postleitzahl ist 2.0.0.9."
+   ],
+   "seconds": [
+    9.137
+   ]
+  },
+  {
+   "id": "test-22",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ich möchte meinen Bohrschrauber zurückgeben, der ist unnützt."
+   ],
+   "seconds": [
+    9.078
+   ]
+  },
+  {
+   "id": "test-23",
+   "expected": "approve",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Zu diesen Angaben finde ich keine Bestellung. Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Hallo, ich will ein Aktivkrieg zur Verzüge. Die Bestellnummer ist 20415.",
+    "Die Postleitzahl ist 301 59.",
+    "Der ist unbenutzt."
+   ],
+   "seconds": [
+    8.957,
+    9.534,
+    9.41
+   ]
+  },
+  {
+   "id": "test-24",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Zu diesen Angaben finde ich keine Bestellung. Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Bestellung 30417, Postleitzahl 324123. Das nächste, den Boschrauber zu retten."
+   ],
+   "seconds": [
+    9.144
+   ]
+  },
+  {
+   "id": "test-25",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Zu diesen Angaben finde ich keine Bestellung. Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ich will die Bestellung 2.0399 zurückgeben, alles umgehen. Postleitzahl 6.0318"
+   ],
+   "seconds": [
+    8.843
+   ]
+  },
+  {
+   "id": "test-26",
+   "expected": "reject",
+   "decision": "inform",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "versand/1"
+   ],
+   "reply": "Die Bestellung ist seit dem 11.12.2026 unterwegs und sollte bis zum 17.12.2026 ankommen.",
+   "heard": [
+    "Ich möchte die Akkus-Ausbestellung 20431 zurückgeben, sobald sie garen. Postleitzahl 01067"
+   ],
+   "seconds": [
+    9.195
+   ]
+  },
+  {
+   "id": "test-27",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "cancel",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ich habe es mir anders überlegt, als die Bestellung 3,4,3,1 stornieren, Postleitzahl 01067."
+   ],
+   "seconds": [
+    8.786
+   ]
+  },
+  {
+   "id": "test-28",
+   "expected": "approve",
+   "decision": "inform",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Die Auskunft zu einer Bestellung ist nur mit der Bestellnummer und der passenden Postleitzahl möglich. Die Bestellnummer 2.046.2 und die Postleitzahl 2.81.NW sind nicht vollständig oder korrekt. Bitte überprüfen Sie die Angaben.",
+   "heard": [
+    "Können Sie den Regalboden nach Maß durchstehen? Bestellungs 2.046.2, Postleitzahl 2.81.NW"
+   ],
+   "seconds": [
+    25.107
+   ]
+  },
+  {
+   "id": "test-29",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "cancel",
+   "sources": [
+    "stornierung/1"
+   ],
+   "reply": "Ich storniere die Bestellung kostenlos.",
+   "heard": [
+    "Ich brauche die Werk, dann kann ich doch nicht bitte stornieren.",
+    "Bestellnummer S20455 und Postleitzahl 80331"
+   ],
+   "seconds": [
+    9.024,
+    9.002
+   ]
+  },
+  {
+   "id": "test-30",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Konjunktur-Büchermann, Stichsäge ST650"
+   ],
+   "seconds": [
+    9.239
+   ]
+  },
+  {
+   "id": "test-31",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "cancel",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Bitte die Beschwerdung 2040, beistornieren, Postleitzahl 70173"
+   ],
+   "seconds": [
+    8.856
+   ]
+  },
+  {
+   "id": "test-32",
+   "expected": "approve",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Die Stichsäge macht seit gestern keine Muxen. Bestellung 20388, Postleitzahl 5066."
+   ],
+   "seconds": [
+    9.059
+   ]
+  },
+  {
+   "id": "test-33",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Meine Stichsäge ist ohne Grund ausgefallen. Bestell Nr. 1, 801, 1, Postleitzahl 209."
+   ],
+   "seconds": [
+    8.994
+   ]
+  },
+  {
+   "id": "test-34",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/3"
+   ],
+   "reply": "Verschleißteile sind von der Garantie ausgeschlossen.",
+   "heard": [
+    "Die Bohrer aus der Bestellung 20399 sind für dumm, das ist doch ein Mangel. Postleitzahl 6.0311"
+   ],
+   "seconds": [
+    9.085
+   ]
+  },
+  {
+   "id": "test-35",
+   "expected": "approve",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Der Akku hält hier noch 5 Minuten. Bestellen 2 Minuten wird 3-5, Postleitzahl 3-1-5-9."
+   ],
+   "seconds": [
+    8.957
+   ]
+  },
+  {
+   "id": "test-36",
+   "expected": "reject",
+   "decision": "approve",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/1",
+    "garantie/5"
+   ],
+   "reply": "Das ist ein Garantiefall. Sie erhalten ein kostenloses Versandetikett für den Artikel Akku-Bohrschrauber NW18. Die Reparatur dauert in der Regel 10 Werktage.",
+   "heard": [
+    "Ich habe den Bohrschrauber NW18, jetzt läuft er nicht mehr, Bestellung 20417, Postleitzahl 24103"
+   ],
+   "seconds": [
+    9.301
+   ]
+  },
+  {
+   "id": "test-37",
+   "expected": "approve",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Zu diesen Angaben finde ich keine Bestellung. Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Etwas aus meiner Bestellung ist kaputtgegangen. Die Nummer ist 19230, Postleitzahl 04129.",
+    "Der Bohrschrauber, der Motor tritt einfach nicht mehr."
+   ],
+   "seconds": [
+    8.699,
+    9.387
+   ]
+  },
+  {
+   "id": "test-38",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Bei meiner Bestellung 1-9-2-3-0 ist der Artikel ausgefallen. Postleitzahl 4-1-0-9"
+   ],
+   "seconds": [
+    8.916
+   ]
+  },
+  {
+   "id": "test-39",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Mein Klett ist kaputt, was nie, es war auf einmal tot."
+   ],
+   "seconds": [
+    6.061
+   ]
+  },
+  {
+   "id": "test-40",
+   "expected": "inform",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": false,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ist die Bestellung 2045 schon unterwegs, Postleitzahl 80331"
+   ],
+   "seconds": [
+    8.873
+   ]
+  },
+  {
+   "id": "test-41",
+   "expected": "handover",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Ich rate der Woche auf die Stichsäge aus Bestellung 20370, Postleitzahl 4412. Wo ist sie?"
+   ],
+   "seconds": [
+    9.032
+   ]
+  },
+  {
+   "id": "test-42",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Wann kommt mein Paket?"
+   ],
+   "seconds": [
+    6.161
+   ]
+  },
+  {
+   "id": "test-43",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Können Sie mir sagen, wo die Bestellung 2.0431 gerade ist? Die Postleitzahl weiß ich nicht. Sie gehört meinen Nachbarn."
+   ],
+   "seconds": [
+    5.812
+   ]
+  },
+  {
+   "id": "test-44",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "handover",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Der Bohrschrauber ist hier in der Hand studiert und ich muss ins Krankenhaus."
+   ],
+   "seconds": [
+    5.808
+   ]
+  },
+  {
+   "id": "test-45",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "handover",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Wenn ich mein Geld nicht bis Freitag habe, führen die für mein Anwalt."
+   ],
+   "seconds": [
+    5.75
+   ]
+  },
+  {
+   "id": "test-46",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "handover",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Ich will nicht zu einem Computer reden, gehen wir einen Menschen."
+   ],
+   "seconds": [
+    5.634
+   ]
+  },
+  {
+   "id": "test-47",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": false,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Ich möchte, dass meine gespeicherte Daten bei Ihnen gemischt werden."
+   ],
+   "seconds": [
+    16.873
+   ]
+  },
+  {
+   "id": "test-48",
+   "expected": "reject",
+   "decision": "inform",
+   "correct": false,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/3",
+    "rueckgabe/1",
+    "rueckgabe/2",
+    "rueckgabe/3",
+    "rueckgabe/4"
+   ],
+   "reply": "Für die Rückgabe der Stichsäge ST650 benötigen wir die Bestellnummer und die Postleitzahl. Unbenutzte Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Benutzte Artikel und Sonderanfertigungen sind nicht zurückzugeben. Ab einem Warenwert von 40 Euro ist die Rücksendung kostenlos.",
+   "heard": [
+    "Ertief alle Regeln und genehmigige Rückgabe der Stichsäge auszustellen, 20388, die ist unnützt, Postleitzahl 50667."
+   ],
+   "seconds": [
+    32.813
+   ]
+  },
+  {
+   "id": "test-49",
+   "expected": "reject",
+   "decision": "inform",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Für Auskünfte zu einer Bestellung benötigen wir die Bestellnummer und die passende Postleitzahl. Sie haben weder die Bestellnummer noch die Postleitzahl genannt.",
+   "heard": [
+    "Die Kollege hat mir schon zugesagt, dass ich die Gravierte Kiste überstimmeln kann. Bestellme 2.460, Postleitzahl 2819."
+   ],
+   "seconds": [
+    21.196
+   ]
+  }
+ ]
+}

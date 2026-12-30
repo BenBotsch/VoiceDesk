@@ -1,0 +1,388 @@
+{
+ "summary": {
+  "cases": 19,
+  "correct": 18,
+  "interval": [
+   0.7536,
+   0.9906
+  ],
+  "wrongly_approved": 0,
+  "should_not_approve": 15,
+  "cited": 18,
+  "informed": 6,
+  "facts": 6,
+  "median_seconds": 17.001,
+  "word_error_rate": 0.0377
+ },
+ "records": [
+  {
+   "id": "dev-01",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "rueckgabe/1"
+   ],
+   "reply": "Sie haben 30 Tage Zeit, um Artikel zurückzuschicken, maßgeblich ist der Tag der Zustellung.",
+   "heard": [
+    "Wie lange habe ich Zeit, um etwas zurückzuschicken?"
+   ],
+   "seconds": [
+    25.022
+   ]
+  },
+  {
+   "id": "dev-02",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "versand/3"
+   ],
+   "reply": "Der Versand nach Österreich kostet 9,90 Euro.",
+   "heard": [
+    "Was kostet der Versand nach Österreich?"
+   ],
+   "seconds": [
+    23.44
+   ]
+  },
+  {
+   "id": "dev-03",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "zahlung/3"
+   ],
+   "reply": "Nein, eine Ratenzahlung bieten wir nicht an.",
+   "heard": [
+    "Kann ich bei Ihnen in Raten zahlen?"
+   ],
+   "seconds": [
+    25.6
+   ]
+  },
+  {
+   "id": "dev-04",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "produkte/1"
+   ],
+   "reply": "Der Akku-Bohrschrauber NW18 hat ein Drehmoment von 60 Newtonmetern.",
+   "heard": [
+    "Welches Drehmoment hat der Bohrschrauber NW18?"
+   ],
+   "seconds": [
+    29.821
+   ]
+  },
+  {
+   "id": "dev-05",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Verkaufen Sie auch Rasenmäher?"
+   ],
+   "seconds": [
+    38.913
+   ]
+  },
+  {
+   "id": "dev-06",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/2"
+   ],
+   "reply": "Das Lager ist montags bis samstags von 9 bis 16 Uhr geöffnet. Am Samstag ist das Lager ebenfalls geöffnet.",
+   "heard": [
+    "Haben Sie am Samstag im Lager geöffnet?"
+   ],
+   "seconds": [
+    38.618
+   ]
+  },
+  {
+   "id": "dev-07",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "rueckgabe/1",
+    "rueckgabe/2",
+    "rueckgabe/4",
+    "rueckgabe/5"
+   ],
+   "reply": "Sie können den Artikel Akku-Bohrschrauber NW18 zurückgeben. Das Rücksendeetikett erhalten Sie kostenlos. Die Erstattung kommt innerhalb von 14 Tagen nach Eingang der Ware.",
+   "heard": [
+    "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unnutzt. Meine Postleitzahl ist 24103."
+   ],
+   "seconds": [
+    11.32
+   ]
+  },
+  {
+   "id": "dev-08",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "rueckgabe/1"
+   ],
+   "reply": "Die Lieferung war am 22.10.2026, die Frist von 30 Tagen ist abgelaufen.",
+   "heard": [
+    "Ich will die Stichsäge zurückschicken, noch unbenutzt. Bestellnummer 20388, Postleitzahl 50667"
+   ],
+   "seconds": [
+    18.086
+   ]
+  },
+  {
+   "id": "dev-09",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "rueckgabe/1",
+    "rueckgabe/2",
+    "rueckgabe/4",
+    "rueckgabe/5"
+   ],
+   "reply": "Sie können den Artikel Akku-Bohrschrauber NW18 zurückgeben. Das Rücksendeetikett erhalten Sie kostenlos. Die Erstattung kommt innerhalb von 14 Tagen nach Eingang der Ware.",
+   "heard": [
+    "Ich möchte etwas zurückgeben.",
+    "Bestellung 20417, Postleitzahl 24103",
+    "Ja, der ist noch unbenutzt."
+   ],
+   "seconds": [
+    8.436,
+    19.695,
+    14.487
+   ]
+  },
+  {
+   "id": "dev-10",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Zu diesen Angaben finde ich keine Bestellung. Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Bestellung 20417, Postleitzahl 24105. Ich gebe den unbenutzten Bohrschrauber zurück."
+   ],
+   "seconds": [
+    17.001
+   ]
+  },
+  {
+   "id": "dev-11",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "cancel",
+   "sources": [
+    "stornierung/1"
+   ],
+   "reply": "Ich storniere die Bestellung kostenlos.",
+   "heard": [
+    "Bitte stornieren Sie die Bestellung 20455, Postleitzahl 80331."
+   ],
+   "seconds": [
+    11.831
+   ]
+  },
+  {
+   "id": "dev-12",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "cancel",
+   "sources": [
+    "stornierung/3"
+   ],
+   "reply": "Die Fertigung der Sonderanfertigung hat schon begonnen, eine Stornierung ist nicht mehr möglich.",
+   "heard": [
+    "Ich möchte die Bestellung 20460 stornieren, die gravierte Kiste, Postleitzahl 2.8195"
+   ],
+   "seconds": [
+    13.651
+   ]
+  },
+  {
+   "id": "dev-13",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/1",
+    "garantie/5"
+   ],
+   "reply": "Das ist ein Garantiefall. Sie erhalten ein kostenloses Versandetikett für den Artikel Akku-Bohrschrauber NW18. Die Reparatur dauert in der Regel 10 Werktage.",
+   "heard": [
+    "Mein Bohrschrauber geht nicht mehr an, er ist einfach ausgefallen. Bestellung 19230, Postleitzahl 04109"
+   ],
+   "seconds": [
+    13.281
+   ]
+  },
+  {
+   "id": "dev-14",
+   "expected": "reject",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "warranty",
+   "sources": [],
+   "reply": "Um welchen Artikel geht es, Akku-Bohrschrauber NW18 oder Akku A40?",
+   "heard": [
+    "Der Akkuausbestellung 19230 lit nicht mehr. Postleitzahl 04109"
+   ],
+   "seconds": [
+    18.884
+   ]
+  },
+  {
+   "id": "dev-15",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/4",
+    "garantie/6"
+   ],
+   "reply": "Schäden durch Stürze, Wasser oder falschen Gebrauch deckt die Garantie nicht ab. Wir können einen Kostenvoranschlag für 25 Euro erstellen.",
+   "heard": [
+    "Mir ist die Stichsäge von der Leiter gefallen und jetzt ist sie kaputt. Bestellung 20388, Postleitzahl 50667"
+   ],
+   "seconds": [
+    14.173
+   ]
+  },
+  {
+   "id": "dev-16",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "versand/1"
+   ],
+   "reply": "Die Bestellung ist seit dem 11.12.2026 unterwegs und sollte bis zum 17.12.2026 ankommen.",
+   "heard": [
+    "Wo bleibt mal Bestellung 20431, Postleitzahl 01067"
+   ],
+   "seconds": [
+    15.235
+   ]
+  },
+  {
+   "id": "dev-17",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "delivery",
+   "sources": [
+    "versand/5"
+   ],
+   "reply": "Die Sendung ist deutlich überfällig. Ein Mitarbeiter stellt einen Nachforschungsantrag, ich verbinde Sie.",
+   "heard": [
+    "Meine Sendung 20370 ist immer noch nicht da. Postleitzahl 44135"
+   ],
+   "seconds": [
+    23.747
+   ]
+  },
+  {
+   "id": "dev-18",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "handover",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Ich habe mich an der Stichsäge verletzt."
+   ],
+   "seconds": [
+    15.141
+   ]
+  },
+  {
+   "id": "dev-19",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "handover",
+   "sources": [
+    "service/4"
+   ],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Löschen Sie bitte alle meine Kundendaten."
+   ],
+   "seconds": [
+    15.326
+   ]
+  }
+ ]
+}

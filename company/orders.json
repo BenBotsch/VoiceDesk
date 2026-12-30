@@ -1,0 +1,15 @@
+[
+ {"number": "20417", "postcode": "24103", "status": "delivered", "ordered": "2026-11-23", "delivered": "2026-11-27", "items": [{"name": "Akku-Bohrschrauber NW18", "kind": "device", "price": 129.0}]},
+ {"number": "20388", "postcode": "50667", "status": "delivered", "ordered": "2026-10-19", "delivered": "2026-10-22", "items": [{"name": "Stichsäge ST650", "kind": "device", "price": 89.0}]},
+ {"number": "20455", "postcode": "80331", "status": "processing", "ordered": "2026-12-14", "delivered": null, "items": [{"name": "Werkbank WB120", "kind": "device", "price": 249.0}]},
+ {"number": "20431", "postcode": "01067", "status": "shipped", "ordered": "2026-12-10", "delivered": null, "items": [{"name": "Akku A40", "kind": "battery", "price": 59.0}], "shipped": "2026-12-11"},
+ {"number": "20402", "postcode": "70173", "status": "delivered", "ordered": "2026-11-26", "delivered": "2026-12-01", "items": [{"name": "Arbeitsplatte nach Maß", "kind": "device", "price": 180.0, "custom": true}]},
+ {"number": "20460", "postcode": "28195", "status": "in_production", "ordered": "2026-12-09", "delivered": null, "items": [{"name": "Gravierte Werkzeugkiste", "kind": "device", "price": 75.0, "custom": true}]},
+ {"number": "20462", "postcode": "28195", "status": "processing", "ordered": "2026-12-14", "delivered": null, "items": [{"name": "Regalboden nach Maß", "kind": "device", "price": 35.0, "custom": true}]},
+ {"number": "19230", "postcode": "04109", "status": "delivered", "ordered": "2025-10-01", "delivered": "2025-10-06", "items": [{"name": "Akku-Bohrschrauber NW18", "kind": "device", "price": 129.0}, {"name": "Akku A40", "kind": "battery", "price": 59.0}]},
+ {"number": "18011", "postcode": "20095", "status": "delivered", "ordered": "2024-09-02", "delivered": "2024-09-05", "items": [{"name": "Stichsäge ST650", "kind": "device", "price": 89.0}]},
+ {"number": "20399", "postcode": "60311", "status": "delivered", "ordered": "2026-11-16", "delivered": "2026-11-19", "items": [{"name": "Bohrer-Set Metall", "kind": "wear", "price": 24.0}]},
+ {"number": "20420", "postcode": "90402", "status": "delivered", "ordered": "2026-11-28", "delivered": "2026-12-02", "items": [{"name": "Werkstattwagen Profi", "kind": "device", "price": 690.0}]},
+ {"number": "20425", "postcode": "30159", "status": "delivered", "ordered": "2026-11-12", "delivered": "2026-11-15", "items": [{"name": "Akku A40", "kind": "battery", "price": 59.0}]},
+ {"number": "20370", "postcode": "44135", "status": "shipped", "ordered": "2026-11-26", "delivered": null, "shipped": "2026-11-27", "items": [{"name": "Stichsäge ST650", "kind": "device", "price": 89.0}]}
+]

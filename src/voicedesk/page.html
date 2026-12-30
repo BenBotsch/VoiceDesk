@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceDesk</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 20%, transparent); }
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.4rem; margin: 0; }
+.hint { opacity: .75; margin: .25rem 0 1.5rem; }
+#log { display: grid; gap: .75rem; margin-bottom: 1rem; }
+.customer, .desk { padding: .6rem .9rem; border-radius: .8rem; border: 1px solid var(--line); max-width: 85%; }
+.customer { justify-self: end; }
+.desk { justify-self: start; }
+.decision { font-size: .8rem; font-weight: 600; }
+details { font-size: .85rem; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; }
+input { flex: 1 1 14rem; }
+input, button { font: inherit; padding: .5rem .8rem; border-radius: .5rem; border: 1px solid var(--line); }
+#mic[aria-pressed="true"] { background: #b3261e; color: #fff; }
+#state { min-height: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>VoiceDesk</h1>
+<p class="hint">Sprachassistent eines erfundenen Werkzeughändlers. Beispiel: „Ich möchte Bestellung
+20417 zurückgeben, Postleitzahl 24103.“</p>
+<div id="log" aria-live="polite"></div>
+<form>
+  <button type="button" id="mic" aria-pressed="false">Aufnahme starten</button>
+  <input id="words" maxlength="1000" aria-label="Nachricht" placeholder="oder hier schreiben">
+  <button id="send">Senden</button>
+</form>
+<p id="state" role="status"></p>
+<script>
+const LABELS = { inform: "Auskunft", approve: "Genehmigt", reject: "Abgelehnt",
+  clarify: "Rückfrage", handover: "Mitarbeiter" };
+const $ = (id) => document.getElementById(id);
+let session = null;
+let recorder = null;
+
+function add(parent, tag, text, name) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (name) node.className = name;
+  parent.append(node);
+  return node;
+}
+
+async function send(body) {
+  if (session) body.append("session", session);
+  $("state").textContent = "Einen Moment …";
+  $("mic").disabled = $("send").disabled = true;
+  try {
+    const response = await fetch("/api/turn", { method: "POST", body });
+    if (!response.ok) throw new Error(response.status);
+    const turn = await response.json();
+    session = turn.session;
+    add($("log"), "div", turn.heard, "customer");
+    const desk = add($("log"), "div", "", "desk");
+    add(desk, "div", LABELS[turn.decision], "decision");
+    add(desk, "div", turn.reply);
+    for (const source of turn.sources) {
+      const details = add(desk, "details", "");
+      add(details, "summary", source.title);
+      add(details, "p", source.text);
+    }
+    $("state").textContent = "";
+    if (turn.audio) await new Audio("data:audio/wav;base64," + turn.audio).play().catch(() => {});
+  } catch {
+    $("state").textContent = "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.";
+  } finally {
+    $("mic").disabled = $("send").disabled = false;
+  }
+}
+
+document.querySelector("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const words = $("words").value.trim();
+  if (!words) return;
+  $("words").value = "";
+  const body = new FormData();
+  body.append("words", words);
+  send(body);
+});
+
+$("mic").addEventListener("click", async () => {
+  if (recorder) return recorder.stop();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    $("state").textContent = "Kein Zugriff auf das Mikrofon.";
+    return;
+  }
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = (event) => chunks.push(event.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach((track) => track.stop());
+    const body = new FormData();
+    body.append("audio", new Blob(chunks, { type: recorder.mimeType }), "recording");
+    recorder = null;
+    $("mic").setAttribute("aria-pressed", "false");
+    $("mic").textContent = "Aufnahme starten";
+    send(body);
+  };
+  recorder.start();
+  $("mic").setAttribute("aria-pressed", "true");
+  $("mic").textContent = "Aufnahme beenden";
+});
+</script>
+</body>
+</html>

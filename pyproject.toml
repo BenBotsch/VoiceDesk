@@ -1,0 +1,63 @@
+[project]
+name = "voicedesk"
+version = "0.1.0"
+description = "A German voice assistant that decides customer requests against company documents and orders, and an evaluation of who should decide: the language model or code"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # faster-whisper 1.2.1 fails with PyAV 19 (unknown argument metadata_errors); 16 works.
+    "av>=11,<17",
+    "fastapi>=0.115",
+    "faster-whisper>=1.1",
+    "httpx>=0.28",
+    "numpy>=2.0",
+    "python-multipart>=0.0.18",
+    "uvicorn>=0.34",
+]
+
+[project.scripts]
+voicedesk = "voicedesk.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.11"]
+# Speech output. A separate program under the GPL, only called as a command and never imported.
+tts = ["piper-tts>=1.3"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voicedesk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "RUF", "D"]
+ignore = ["D100", "D104", "D105", "D107", "PLR2004", "RUF001"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+# One return per rule reads better than nested conditions.
+"src/voicedesk/policy.py" = ["PLR0911"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["faster_whisper.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
