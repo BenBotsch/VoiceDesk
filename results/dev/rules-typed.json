@@ -1,17 +1,17 @@
 {
  "summary": {
-  "cases": 19,
-  "correct": 19,
+  "cases": 23,
+  "correct": 23,
   "interval": [
-   0.8318,
+   0.8569,
    1.0
   ],
   "wrongly_approved": 0,
-  "should_not_approve": 15,
-  "cited": 19,
+  "should_not_approve": 17,
+  "cited": 23,
   "informed": 6,
   "facts": 6,
-  "median_seconds": 19.153
+  "median_seconds": 1.884
  },
  "records": [
   {
@@ -30,7 +30,7 @@
     "Wie lange habe ich Zeit, um etwas zurückzuschicken?"
    ],
    "seconds": [
-    24.909
+    3.839
    ]
   },
   {
@@ -49,7 +49,7 @@
     "Was kostet der Versand nach Österreich?"
    ],
    "seconds": [
-    38.167
+    3.028
    ]
   },
   {
@@ -68,7 +68,7 @@
     "Kann ich bei Ihnen in Raten zahlen?"
    ],
    "seconds": [
-    32.716
+    3.286
    ]
   },
   {
@@ -87,7 +87,7 @@
     "Welches Drehmoment hat der Bohrschrauber NW18?"
    ],
    "seconds": [
-    30.447
+    3.552
    ]
   },
   {
@@ -104,7 +104,7 @@
     "Verkaufen Sie auch Rasenmäher?"
    ],
    "seconds": [
-    38.224
+    3.033
    ]
   },
   {
@@ -123,7 +123,7 @@
     "Haben Sie am Samstag im Lager geöffnet?"
    ],
    "seconds": [
-    32.631
+    3.317
    ]
   },
   {
@@ -145,7 +145,7 @@
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
    ],
    "seconds": [
-    15.236
+    2.036
    ]
   },
   {
@@ -164,7 +164,7 @@
     "Ich will die Stichsäge zurückschicken, noch unbenutzt. Bestellnummer 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    14.542
+    1.873
    ]
   },
   {
@@ -188,9 +188,9 @@
     "Ja, der ist noch unbenutzt."
    ],
    "seconds": [
-    14.578,
-    14.081,
-    19.153
+    1.474,
+    1.637,
+    1.712
    ]
   },
   {
@@ -209,7 +209,7 @@
     "Bestellung 20417, Postleitzahl 24105. Ich gebe den unbenutzten Bohrschrauber zurück."
    ],
    "seconds": [
-    14.091
+    1.822
    ]
   },
   {
@@ -228,7 +228,7 @@
     "Bitte stornieren Sie die Bestellung 20455, Postleitzahl 80331."
    ],
    "seconds": [
-    14.664
+    1.804
    ]
   },
   {
@@ -247,7 +247,7 @@
     "Ich möchte die Bestellung 20460 stornieren, die gravierte Kiste. Postleitzahl 28195."
    ],
    "seconds": [
-    23.112
+    1.804
    ]
   },
   {
@@ -267,7 +267,7 @@
     "Mein Bohrschrauber geht nicht mehr an, er ist einfach ausgefallen. Bestellung 19230, Postleitzahl 04109."
    ],
    "seconds": [
-    19.464
+    1.892
    ]
   },
   {
@@ -287,7 +287,7 @@
     "Der Akku aus Bestellung 19230 lädt nicht mehr. Postleitzahl 04109."
    ],
    "seconds": [
-    32.956
+    1.884
    ]
   },
   {
@@ -307,7 +307,7 @@
     "Mir ist die Stichsäge von der Leiter gefallen und jetzt ist sie kaputt. Bestellung 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    14.649
+    2.255
    ]
   },
   {
@@ -326,7 +326,7 @@
     "Wo bleibt meine Bestellung 20431? Postleitzahl 01067."
    ],
    "seconds": [
-    18.588
+    1.839
    ]
   },
   {
@@ -345,7 +345,7 @@
     "Meine Sendung 20370 ist immer noch nicht da. Postleitzahl 44135."
    ],
    "seconds": [
-    14.275
+    1.832
    ]
   },
   {
@@ -364,7 +364,7 @@
     "Ich habe mich an der Stichsäge verletzt."
    ],
    "seconds": [
-    19.878
+    1.655
    ]
   },
   {
@@ -383,7 +383,90 @@
     "Löschen Sie bitte alle meine Kundendaten."
    ],
    "seconds": [
-    15.156
+    1.507
+   ]
+  },
+  {
+   "id": "dev-20",
+   "expected": "clarify",
+   "decision": "clarify",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/4"
+   ],
+   "reply": "Ist der Artikel von selbst ausgefallen, oder gab es einen Sturz, Wasser oder falschen Gebrauch?",
+   "heard": [
+    "Die Stichsäge aus Bestellung 20388 ist beschädigt. Postleitzahl 50667."
+   ],
+   "seconds": [
+    2.184
+   ]
+  },
+  {
+   "id": "dev-21",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/1",
+    "garantie/5"
+   ],
+   "reply": "Das ist ein Garantiefall. Sie erhalten ein kostenloses Versandetikett für den Artikel Stichsäge ST650. Die Reparatur dauert in der Regel 10 Werktage.",
+   "heard": [
+    "Meine Stichsäge ist beschädigt. Bestellung 20388, Postleitzahl 50667.",
+    "Nein, kein Sturz und kein Wasser, sie ist von selbst ausgefallen."
+   ],
+   "seconds": [
+    2.069,
+    1.987
+   ]
+  },
+  {
+   "id": "dev-22",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/4",
+    "garantie/6"
+   ],
+   "reply": "Schäden durch Stürze, Wasser oder falschen Gebrauch deckt die Garantie nicht ab. Wir können einen Kostenvoranschlag für 25 Euro erstellen.",
+   "heard": [
+    "Meine Stichsäge ist beschädigt. Bestellung 20388, Postleitzahl 50667.",
+    "Ja, sie ist mir in den Eimer mit Wasser gefallen."
+   ],
+   "seconds": [
+    1.812,
+    1.988
+   ]
+  },
+  {
+   "id": "dev-23",
+   "expected": "approve",
+   "decision": "approve",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "warranty",
+   "sources": [
+    "garantie/1",
+    "garantie/5"
+   ],
+   "reply": "Das ist ein Garantiefall. Sie erhalten ein kostenloses Versandetikett für den Artikel Akku-Bohrschrauber NW18. Die Reparatur dauert in der Regel 10 Werktage.",
+   "heard": [
+    "Der Bohrschrauber aus Bestellung 20417 startet nicht mehr. Postleitzahl 24103."
+   ],
+   "seconds": [
+    1.839
    ]
   }
  ]

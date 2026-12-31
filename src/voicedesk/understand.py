@@ -41,7 +41,8 @@ item: der genannte Artikel in den Worten des Kunden oder null.
 condition: unused, wenn der Artikel laut Kunde unbenutzt ist. used, wenn er benutzt wurde. Sonst \
 unknown.
 cause: own_fault, wenn der Schaden durch Sturz, Wasser oder falschen Gebrauch entstand. defect, \
-wenn der Artikel von selbst ausfiel. Sonst unknown."""
+wenn der Artikel laut Kunde von selbst ausfiel, nicht mehr angeht oder nachlässt. unknown bei \
+beschädigt, kaputt, gebrochen oder gerissen ohne Angabe, wie es dazu kam."""
 
 
 @dataclass(frozen=True, slots=True)

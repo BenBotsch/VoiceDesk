@@ -29,9 +29,11 @@ def outcome(request, number, today=TODAY, **form):
         ("cancel", "20462", {}, "approve"),
         ("cancel", "20460", {}, "reject"),
         ("cancel", "20431", {}, "reject"),
-        ("warranty", "19230", {"item": "Bohrschrauber"}, "approve"),
-        ("warranty", "19230", {"item": "der Akku"}, "reject"),
-        ("warranty", "19230", {"item": "Bohschrauber"}, "approve"),  # misspelt by the model
+        ("warranty", "19230", {"item": "Bohrschrauber", "cause": "defect"}, "approve"),
+        ("warranty", "19230", {"item": "Bohrschrauber"}, "clarify"),  # cause not known
+        ("warranty", "19230", {"item": "der Akku"}, "reject"),  # expired
+        # misspelt by the model
+        ("warranty", "19230", {"item": "Bohschrauber", "cause": "defect"}, "approve"),
         ("warranty", "19230", {"item": "A60"}, "clarify"),
         ("warranty", "19230", {}, "clarify"),
         ("warranty", "20388", {"cause": "own_fault"}, "reject"),
@@ -44,6 +46,13 @@ def outcome(request, number, today=TODAY, **form):
 )
 def test_rules_follow_the_handbook(request_, number, form, decision):
     assert outcome(request_, number, **form).decision == decision
+
+
+def test_an_unknown_cause_is_asked_for_with_its_section():
+    result = outcome("warranty", "20388")
+    assert result.decision == "clarify"
+    assert result.sources == ("garantie/4",)
+    assert "Sturz" in result.reply
 
 
 def test_return_window_closes_the_day_after():

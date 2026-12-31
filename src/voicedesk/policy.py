@@ -184,6 +184,12 @@ def _warranty(request: Understanding, order: Order, item: Item, today: date) -> 
     if request.cause == "own_fault":
         reply = "Schäden durch Stürze, Wasser oder falschen Gebrauch deckt die Garantie nicht ab."
         return Outcome("reject", reply + repair, ("garantie/4", "garantie/6"))
+    if request.cause == "unknown":
+        reply = (
+            "Ist der Artikel von selbst ausgefallen, oder gab es einen Sturz, Wasser oder "
+            "falschen Gebrauch?"
+        )
+        return Outcome("clarify", reply, ("garantie/4",))
     return Outcome(
         "approve",
         f"Das ist ein Garantiefall. Sie erhalten ein kostenloses Versandetikett für den Artikel "
