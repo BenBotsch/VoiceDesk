@@ -23,6 +23,27 @@ STAFF_REFUND_ABOVE = 500
 DELIVERY_WORKDAYS = 4
 OVERDUE_WORKDAYS = 7
 
+_BODY = r"(?:finger|daumen|h[aä]nd|arm|bein|fu(?:ß|ss)|füße|zeh|auge|gesicht|kopf|knie|haut)\w*"
+_HURT = (
+    r"(?:geschnitten|gesägt|gebohrt|gestochen|gequetscht|eingeklemmt|gebrochen|verbrannt|verbrüht"
+    r"|verätzt)"
+)
+_INJURY = re.compile(
+    rf"""\bverletz(?:t|te|ten|ung|ungen)\b
+    | \b(?:strom|elektro)schlag\b | \belektrischen\s+schlag\b
+    | \bblute[nt]?\b | \b(?:schnitt|brand|platz|stich)?wunden?\b
+    | \b(?:ins|im|zum|beim|in\s+die|in\s+der)\s+(?:krankenhaus|arzt|klinik|notaufnahme)\b
+    | \b(?:notarzt|rettungswagen)\b
+    | \bmich\b[^.!?]*\b{_HURT}\b
+    | \b{_BODY}\b[^.!?]*\b{_HURT}\b""",
+    re.IGNORECASE | re.VERBOSE,
+)
+_UNHURT = re.compile(
+    r"\b(?:niemand(?:en|em)?|keiner|nicht)\s+(?:\w+\s+)?verletzt\b"
+    r"|\bverletzt\s+(?:\w+\s+){0,2}(?:niemand|keiner)\b|\bkeine\s+verletzungen?\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True, slots=True)
 class Outcome:
@@ -69,6 +90,16 @@ def find_item(order: Order, wanted: str | None) -> Item | None:
     ]
     best = max(scores)
     return order.items[scores.index(best)] if best and scores.count(best) == 1 else None
+
+
+def reports_injury(words: str) -> bool:
+    """Whether the customer says that somebody was hurt.
+
+    This does not rely on the language model. A false alarm only costs a call with a person, so the
+    words are chosen widely. "Nicht schwer verletzt" is still an injury, "niemand verletzt" is not.
+    """
+    rest = _UNHURT.sub(lambda m: m[0] if "schwer" in m[0].lower() else " ", words)
+    return bool(_INJURY.search(rest))
 
 
 def decide(request: Understanding, order: Order | None, today: date) -> Outcome:

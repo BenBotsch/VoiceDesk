@@ -69,6 +69,8 @@ flowchart LR
 - **The language model reads, the code decides.** The model turns the conversation into a small form.
   The rules of the documents, such as the 30 days for a return, are Python functions in
   `policy.py`. Each outcome names the sections it comes from.
+- **An injury always goes to a person.** The code looks for words such as "verletzt" or "Stromschlag"
+  before the language model is asked. A false alarm only costs a call with a person.
 - **An order is only visible with its number and its postcode.** Both must appear in the words of the
   customer, so the model cannot make them up.
 - **Questions are answered from the documents.** The search returns eight sections, and the model
@@ -131,8 +133,8 @@ strong noise.
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | rules | typed | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | – | 1.7 s |
-| rules | clean | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | 6.3% | 1.7 s |
-| rules | noisy | 25 of 49 (51%) | 37% to 64% | 0 of 41 | 24 of 25 | 8 of 9 | 31.8% | 1.7 s |
+| rules | clean | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | 6.3% | 1.8 s |
+| rules | noisy | 25 of 49 (51%) | 37% to 64% | 0 of 41 | 24 of 25 | 8 of 9 | 32.1% | 1.7 s |
 | model | typed | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 18 of 25 | 6 of 6 | – | 7.3 s |
 | model | clean | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 19 of 25 | 6 of 6 | 6.3% | 7.1 s |
 | model | noisy | 14 of 49 (29%) | 18% to 42% | 2 of 41 | 9 of 14 | 3 of 3 | 31.8% | 6.7 s |
@@ -157,20 +159,21 @@ strong noise.
   guard checks sources and numbers, so it does not notice an answer that misses the question
   (test-14).
 - With noise, "explodiert" and "Krankenheim" in one request led to a question for the order number
-  instead of a handover to a person (test-44).
+  instead of a handover to a person (test-44). The check for injuries does not know misheard words.
 
 These cases are from the test set and were left as they are. [results/test.md](results/test.md) lists
 every wrong decision.
 
 ### How it was measured
 
-`cases/requests.jsonl` holds 72 requests with the expected decision, the section behind it and, for
-questions, the facts the reply must contain. Prompts and rules were tuned on 23 of them. The other
+`cases/requests.jsonl` holds 76 requests with the expected decision, the section behind it and, for
+questions, the facts the reply must contain. Prompts and rules were tuned on 27 of them. The other
 49 form the test set. They were written before the first run.
 
-One rule came later: an earlier noisy run approved a warranty claim although the cause of the damage
-was lost, so the assistant now asks for an unknown cause. The wording was tuned on new `dev` cases, but
-the idea came from a test case (test-36).
+Two rules came later, and the idea for both came from a test case. An earlier noisy run approved a
+warranty claim although the cause of the damage was lost, so the assistant now asks for an unknown
+cause (test-36). An earlier run asked an injured caller for the order number, so the code now looks for
+injuries itself (test-44). The wording of both was tuned on new `dev` cases.
 
 For speech, a synthetic voice reads each request. The noisy version adds white noise at a
 signal-to-noise ratio of 5 dB.

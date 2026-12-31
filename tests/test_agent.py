@@ -56,6 +56,13 @@ def test_an_order_number_the_customer_never_said_is_dropped():
     assert turn.outcome.decision == "clarify"
 
 
+def test_an_injury_goes_to_a_person_without_the_model():
+    model = Model({"request": "warranty"})
+    turn = agent(model).answer(Conversation(), "Ich habe mich an der Säge verletzt.", TODAY)
+    assert (turn.outcome.decision, turn.outcome.sources) == ("handover", ("service/4",))
+    assert model.prompts == []
+
+
 @pytest.mark.parametrize("failing_call", [1, 2])
 def test_a_failed_turn_leaves_the_conversation_unchanged(failing_call):
     class Broken(Model):

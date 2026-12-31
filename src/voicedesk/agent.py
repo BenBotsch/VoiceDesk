@@ -9,7 +9,7 @@ from typing import Any
 
 from voicedesk.company import Order, Passage, find_order
 from voicedesk.llm import LanguageModel
-from voicedesk.policy import DECISIONS, STAFF, Outcome, decide
+from voicedesk.policy import DECISIONS, STAFF, Outcome, decide, reports_injury
 from voicedesk.search import Search
 from voicedesk.understand import Understanding, join_digits, understand
 
@@ -135,7 +135,9 @@ class Agent:
         """
         words = join_digits(words)
         talk = Conversation([*conversation.messages, ("Kunde", words)])
-        request = understand(self._model, talk.messages)
+        # An injury always goes to a person, even if the model misreads it or does not answer.
+        injury = self._decider == "rules" and reports_injury(words)
+        request = Understanding("handover") if injury else understand(self._model, talk.messages)
         order = find_order(self._orders, request.order_number, request.postcode)
         given: list[Passage] = []
         if self._decider == "rules" and request.request != "information":

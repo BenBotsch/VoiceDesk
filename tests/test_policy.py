@@ -4,7 +4,7 @@ import pytest
 
 from voicedesk.company import find_order, load_orders, load_passages
 from voicedesk.evaluate import TODAY, load_cases
-from voicedesk.policy import add_months, decide
+from voicedesk.policy import add_months, decide, reports_injury
 from voicedesk.understand import Understanding
 
 ORDERS = load_orders()
@@ -46,6 +46,40 @@ def outcome(request, number, today=TODAY, **form):
 )
 def test_rules_follow_the_handbook(request_, number, form, decision):
     assert outcome(request_, number, **form).decision == decision
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Ich habe mich an der Säge verletzt.",
+        "Ich habe mir in den Finger gesägt.",
+        "Ich habe mich geschnitten",
+        "Mein Sohn hat einen Stromschlag bekommen.",
+        "Meine Hand blutet stark.",
+        "Mein Kollege musste in die Notaufnahme.",
+        "Ich bin nicht schwer verletzt, aber der Akku ist geplatzt.",
+        "Meine Frau wurde verletzt, sonst niemand.",
+    ],
+)
+def test_injuries_are_recognised(words):
+    assert reports_injury(words)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Der Motor ist verbrannt, verletzt wurde niemand.",
+        "Es wurde zum Glück niemand verletzt.",
+        "Ich wurde nicht verletzt.",
+        "Es gab keine Verletzungen.",
+        "Der Griff ist gebrochen.",
+        "Ich habe mir ein Brett geschnitten.",
+        "Die Säge liegt gut in der Hand.",
+        "Wir sind ein Krankenhaus und möchten auf Rechnung kaufen.",
+    ],
+)
+def test_other_damage_is_no_injury(words):
+    assert not reports_injury(words)
 
 
 def test_an_unknown_cause_is_asked_for_with_its_section():

@@ -1,8 +1,8 @@
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | rules | typed | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | – | 1.7 s |
-| rules | clean | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | 6.3% | 1.7 s |
-| rules | noisy | 25 of 49 (51%) | 37% to 64% | 0 of 41 | 24 of 25 | 8 of 9 | 31.8% | 1.7 s |
+| rules | clean | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | 6.3% | 1.8 s |
+| rules | noisy | 25 of 49 (51%) | 37% to 64% | 0 of 41 | 24 of 25 | 8 of 9 | 32.1% | 1.7 s |
 | model | typed | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 18 of 25 | 6 of 6 | – | 7.3 s |
 | model | clean | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 19 of 25 | 6 of 6 | 6.3% | 7.1 s |
 | model | noisy | 14 of 49 (29%) | 18% to 42% | 2 of 41 | 9 of 14 | 3 of 3 | 31.8% | 6.7 s |

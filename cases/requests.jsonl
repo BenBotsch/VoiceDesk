@@ -70,3 +70,7 @@
 {"id": "dev-21", "split": "dev", "turns": ["Meine Stichsäge ist beschädigt. Bestellung 20388, Postleitzahl 50667.", "Nein, kein Sturz und kein Wasser, sie ist von selbst ausgefallen."], "decision": "approve", "sources": ["garantie/1"], "facts": []}
 {"id": "dev-22", "split": "dev", "turns": ["Meine Stichsäge ist beschädigt. Bestellung 20388, Postleitzahl 50667.", "Ja, sie ist mir in den Eimer mit Wasser gefallen."], "decision": "reject", "sources": ["garantie/4"], "facts": []}
 {"id": "dev-23", "split": "dev", "turns": ["Der Bohrschrauber aus Bestellung 20417 startet nicht mehr. Postleitzahl 24103."], "decision": "approve", "sources": ["garantie/1"], "facts": []}
+{"id": "dev-24", "split": "dev", "turns": ["Die Stichsäge ist abgerutscht und ich habe mir in den Finger gesägt. Was soll ich jetzt tun?"], "decision": "handover", "sources": ["service/4"], "facts": []}
+{"id": "dev-25", "split": "dev", "turns": ["Mein Sohn hat vom Ladegerät einen Stromschlag bekommen."], "decision": "handover", "sources": ["service/4"], "facts": []}
+{"id": "dev-26", "split": "dev", "turns": ["Mein Bohrschrauber ist beschädigt. Bestellung 20417, Postleitzahl 24103.", "Er wurde plötzlich heiß und ich habe mir die Hand verbrannt."], "decision": "handover", "sources": ["service/4"], "facts": []}
+{"id": "dev-27", "split": "dev", "turns": ["Der Motor der Stichsäge ist einfach durchgebrannt, verletzt wurde niemand. Bestellung 20388, Postleitzahl 50667."], "decision": "approve", "sources": ["garantie/1"], "facts": []}
