@@ -39,8 +39,9 @@ _INJURY = re.compile(
     re.IGNORECASE | re.VERBOSE,
 )
 _UNHURT = re.compile(
-    r"\b(?:niemand(?:en|em)?|keiner|nicht)\s+(?:\w+\s+)?verletzt\b"
-    r"|\bverletzt\s+(?:\w+\s+){0,2}(?:niemand|keiner)\b|\bkeine\s+verletzungen?\b",
+    r"\b(?:niemand(?:en|em)?|keiner|nicht)\s+verletzt\b"
+    r"|\bverletzt\s+(?:(?:wurde|ist|hat|sich|zum|glück)\s+){1,4}(?:niemand|keiner)\b"
+    r"|\bkeine\s+verletzungen?\b",
     re.IGNORECASE,
 )
 
@@ -98,8 +99,7 @@ def reports_injury(words: str) -> bool:
     This does not rely on the language model. A false alarm only costs a call with a person, so the
     words are chosen widely. "Nicht schwer verletzt" is still an injury, "niemand verletzt" is not.
     """
-    rest = _UNHURT.sub(lambda m: m[0] if "schwer" in m[0].lower() else " ", words)
-    return bool(_INJURY.search(rest))
+    return bool(_INJURY.search(_UNHURT.sub(" ", words)))
 
 
 def decide(request: Understanding, order: Order | None, today: date) -> Outcome:

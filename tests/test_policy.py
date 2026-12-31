@@ -59,6 +59,8 @@ def test_rules_follow_the_handbook(request_, number, form, decision):
         "Mein Kollege musste in die Notaufnahme.",
         "Ich bin nicht schwer verletzt, aber der Akku ist geplatzt.",
         "Meine Frau wurde verletzt, sonst niemand.",
+        "Ich wurde verletzt und keiner hilft mir.",
+        "Er ist nicht lebensgefährlich verletzt.",
     ],
 )
 def test_injuries_are_recognised(words):
