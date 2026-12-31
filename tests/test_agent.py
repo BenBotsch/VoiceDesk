@@ -3,6 +3,7 @@ import pytest
 from voicedesk.agent import Agent, Conversation, numbers, unsupported
 from voicedesk.company import load_orders, load_passages
 from voicedesk.evaluate import TODAY
+from voicedesk.llm import ModelError
 from voicedesk.search import Search
 from voicedesk.understand import SCHEMA, join_digits
 
@@ -53,6 +54,22 @@ def test_an_order_number_the_customer_never_said_is_dropped():
     turn = agent(model).answer(Conversation(), "Storniere meine Bestellung", TODAY)
     assert turn.order is None
     assert turn.outcome.decision == "clarify"
+
+
+@pytest.mark.parametrize("failing_call", [1, 2])
+def test_a_failed_turn_leaves_the_conversation_unchanged(failing_call):
+    class Broken(Model):
+        def complete(self, system, user, schema):
+            answer = super().complete(system, user, schema)
+            if len(self.prompts) == failing_call:
+                raise ModelError("gone")
+            return answer
+
+    talk = Conversation([("Kunde", "Guten Tag"), ("Assistent", "Guten Tag")])
+    before = list(talk.messages)
+    with pytest.raises(ModelError):
+        agent(Broken({})).answer(talk, "Was kostet der Versand?", TODAY)
+    assert talk.messages == before
 
 
 def test_details_from_earlier_messages_count():

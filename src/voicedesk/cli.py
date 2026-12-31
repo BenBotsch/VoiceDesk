@@ -21,7 +21,7 @@ from voicedesk.evaluate import (
     word_errors,
     write,
 )
-from voicedesk.llm import Ollama
+from voicedesk.llm import ModelError, Ollama
 from voicedesk.search import Search
 
 SPEECH = Path("speech")
@@ -102,7 +102,14 @@ def _ask(words: str, decider: str, today: date) -> None:
 
 
 def main() -> None:
-    """Parse the command line and run one command."""
+    """Run one command and end with a short message if the local model fails."""
+    try:
+        _main()
+    except ModelError as error:
+        raise SystemExit(f"{error}\nIs Ollama running, with both models pulled?") from error
+
+
+def _main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="voicedesk", description=__doc__)

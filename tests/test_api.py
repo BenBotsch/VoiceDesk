@@ -4,6 +4,7 @@ from test_agent import Model, agent
 
 from voicedesk.api import MAX_AUDIO, create_app
 from voicedesk.evaluate import TODAY
+from voicedesk.llm import ModelError
 
 FORM = {"request": "cancel", "order_number": "20455", "postcode": "80331"}
 
@@ -47,6 +48,30 @@ def test_bad_input_is_refused(client):
     big = {"audio": ("a.webm", b"x" * (MAX_AUDIO + 1))}
     assert client.post("/api/turn", files=big).status_code == 413
     assert client.get("/", headers={"host": "example.org"}).status_code == 400
+
+
+def test_a_failed_model_is_reported_and_the_session_goes_on():
+    class Flaky(Model):
+        down = False
+
+        def complete(self, system, user, schema):
+            if self.down:
+                raise ModelError("Ollama is not reachable")
+            return super().complete(system, user, schema)
+
+    model = Flaky(FORM)
+    client = TestClient(create_app(agent(model), TODAY, lambda audio: ""))
+    session = client.post("/api/turn", data={"words": "Stornieren bitte"}).json()["session"]
+    data = {"words": "20455 und 80331", "session": session}
+    model.down = True
+    failed = client.post("/api/turn", data=data)
+    assert failed.status_code == 503
+    assert failed.json() == {"detail": "language model not available"}
+    model.down = False
+    again = client.post("/api/turn", data=data).json()
+    assert again["session"] == session
+    assert again["decision"] == "approve"
+    assert model.prompts[-1].count("20455 und 80331") == 1
 
 
 def test_missing_voice_leaves_the_text():

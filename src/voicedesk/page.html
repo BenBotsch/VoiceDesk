@@ -69,8 +69,12 @@ async function send(body) {
     }
     $("state").textContent = "";
     if (turn.audio) await new Audio("data:audio/wav;base64," + turn.audio).play().catch(() => {});
-  } catch {
-    $("state").textContent = "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.";
+  } catch (error) {
+    $("state").textContent = error.message === "503"
+      ? "Das Sprachmodell antwortet nicht. Bitte versuchen Sie es später noch einmal."
+      : "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.";
+    // Give the message back, unless the customer has already typed the next one.
+    if (body.has("words") && !$("words").value) $("words").value = body.get("words");
   } finally {
     $("mic").disabled = $("send").disabled = false;
   }
@@ -79,7 +83,7 @@ async function send(body) {
 document.querySelector("form").addEventListener("submit", (event) => {
   event.preventDefault();
   const words = $("words").value.trim();
-  if (!words) return;
+  if (!words || $("send").disabled) return;
   $("words").value = "";
   const body = new FormData();
   body.append("words", words);

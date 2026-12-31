@@ -129,19 +129,22 @@ class Agent:
         self._decider = decider
 
     def answer(self, conversation: Conversation, words: str, today: date) -> Turn:
-        """Decide the request in ``words`` and append both sides to the conversation."""
+        """Decide the request in ``words`` and append both sides to the conversation.
+
+        If a model fails, the conversation stays as it was, so the turn can be repeated.
+        """
         words = join_digits(words)
-        conversation.messages.append(("Kunde", words))
-        request = understand(self._model, conversation.messages)
+        talk = Conversation([*conversation.messages, ("Kunde", words)])
+        request = understand(self._model, talk.messages)
         order = find_order(self._orders, request.order_number, request.postcode)
         given: list[Passage] = []
         if self._decider == "rules" and request.request != "information":
             outcome = decide(request, order, today)
         else:
-            customer = [text for speaker, text in conversation.messages if speaker == "Kunde"]
+            customer = [text for speaker, text in talk.messages if speaker == "Kunde"]
             given = self._search.top(" ".join(customer[-2:]), PASSAGES)
-            outcome = self._ask(conversation, order, given, today)
-        conversation.messages.append(("Assistent", outcome.reply))
+            outcome = self._ask(talk, order, given, today)
+        conversation.messages += [("Kunde", words), ("Assistent", outcome.reply)]
         return Turn(words, request, order, [p.id for p in given], outcome)
 
     def _ask(

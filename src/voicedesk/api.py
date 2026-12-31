@@ -1,6 +1,7 @@
 """The page with the microphone and the endpoints behind it. For one computer, not the internet."""
 
 import base64
+import logging
 import tempfile
 import uuid
 from collections import OrderedDict
@@ -17,7 +18,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from voicedesk.agent import Agent, Conversation
 from voicedesk.company import load_passages
+from voicedesk.llm import ModelError
 
+LOG = logging.getLogger(__name__)
 PAGE = Path(__file__).with_name("page.html")
 MAX_AUDIO = 5 * 1024 * 1024
 MAX_WORDS = 1000
@@ -76,15 +79,20 @@ def create_app(
 
             if session is None or session not in sessions:
                 session = uuid.uuid4().hex
-                sessions[session] = Conversation()
-            sessions.move_to_end(session)
-            while len(sessions) > MAX_SESSIONS:
-                sessions.popitem(last=False)
-            conversation = sessions[session]
+            conversation = sessions.get(session) or Conversation()
             if len(conversation.messages) >= MAX_MESSAGES:
                 raise HTTPException(409, "conversation too long")
 
-            result = agent.answer(conversation, words, today)
+            try:
+                result = agent.answer(conversation, words, today)
+            except ModelError as error:
+                LOG.error("turn failed: %s", error)
+                raise HTTPException(503, "language model not available") from error
+            # Only a finished turn is kept, so a failure leaves no empty session behind.
+            sessions[session] = conversation
+            sessions.move_to_end(session)
+            while len(sessions) > MAX_SESSIONS:
+                sessions.popitem(last=False)
             outcome = result.outcome
             return {
                 "session": session,
