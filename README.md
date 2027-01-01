@@ -96,15 +96,16 @@ cd VoiceDesk
 ollama pull qwen3:8b
 ollama pull bge-m3
 uv sync --frozen --group tts
-```
-
-The evaluation with speech also needs a Piper voice in `models/`:
-
-```sh
 uv run python -m piper.download_voices --download-dir models de_DE-thorsten-medium
 ```
 
+The last command puts the Piper voice into `models/`. The spoken replies on the page and the
+evaluation with speech need it. Without it the page answers in text only.
+
 ## Usage
+
+The invented orders are written around 15 December 2026, so `ask` and `serve` take that day as today.
+`--today 2027-01-15` sets another one, which changes what is still within a deadline.
 
 **Ask in the terminal:**
 
@@ -112,8 +113,8 @@ uv run python -m piper.download_voices --download-dir models de_DE-thorsten-medi
 uv run voicedesk ask "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
 ```
 
-**Talk to it in the browser.** The page has a microphone button and is only reachable from this
-machine:
+**Talk to it in the browser.** The page at <http://127.0.0.1:8010> has a microphone button and is
+only reachable from this machine:
 
 ```sh
 uv run voicedesk serve
