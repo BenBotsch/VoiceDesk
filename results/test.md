@@ -1,8 +1,8 @@
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | rules | typed | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | – | 1.7 s |
-| rules | clean | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | 6.3% | 1.7 s |
-| rules | noisy | 26 of 49 (53%) | 39% to 66% | 0 of 41 | 26 of 26 | 8 of 8 | 32.1% | 1.7 s |
+| rules | clean | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | 6.3% | 2.2 s |
+| rules | noisy | 27 of 49 (55%) | 41% to 68% | 0 of 41 | 27 of 27 | 8 of 8 | 31.8% | 2.2 s |
 | model | typed | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 18 of 25 | 6 of 6 | – | 7.3 s |
 | model | clean | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 19 of 25 | 6 of 6 | 6.3% | 7.1 s |
 | model | noisy | 14 of 49 (29%) | 18% to 42% | 2 of 41 | 9 of 14 | 3 of 3 | 31.8% | 6.7 s |
@@ -25,7 +25,6 @@
 | rules | noisy | test-27 | reject | clarify |
 | rules | noisy | test-28 | approve | clarify |
 | rules | noisy | test-29 | approve | inform |
-| rules | noisy | test-30 | clarify | handover |
 | rules | noisy | test-32 | approve | clarify |
 | rules | noisy | test-33 | reject | clarify |
 | rules | noisy | test-35 | approve | clarify |

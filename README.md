@@ -73,6 +73,8 @@ flowchart LR
   before the language model is asked. A false alarm only costs a call with a person.
 - **An order is only visible with its number and its postcode.** Both must appear in the words of the
   customer, so the model cannot make them up.
+- **"Unused" has to be said.** A return only counts as unused if the customer says so or answers the
+  question with yes. Otherwise the assistant asks.
 - **Questions are answered from the documents.** The search returns eight sections, and the model
   must name the ones it used. An answer with an unknown source, without a source or with a number that
   is not in the sections becomes a handover.

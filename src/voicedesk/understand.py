@@ -21,6 +21,15 @@ _DIGITS = {
 _DIGIT = rf"(?:\d|{'|'.join(sorted(_DIGITS, key=len, reverse=True))})"
 _RUN = re.compile(rf"\b{_DIGIT}(?:[\s,.\-]+{_DIGIT}){{2,}}\b", re.IGNORECASE)
 _THOUSANDS = re.compile(r"\b(\d{2})\.(\d{3})\b")
+_UNUSED = re.compile(
+    r"""\b(?:unbenutzt|ungebraucht|ungenutzt|unverwendet|ungeöffnet|originalverpackt|neuwertig)\w*
+    | \b(?:wie|noch|ganz)\s+neu\b
+    | \b(?:nicht|nie|niemals)\b[^.,!?]*
+      \b(?:benutzt|gebraucht|genutzt|verwendet|ausgepackt|geöffnet)\b
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+_YES = re.compile(r"\W*(?:ja|jawohl|genau|richtig|korrekt|stimmt)\b", re.IGNORECASE)
 
 SYSTEM = """Du liest das Gespräch eines Kunden mit der Hotline eines Werkzeughändlers und füllst \
 ein Formular aus. Maßgeblich ist das letzte Anliegen des Kunden. Bestellnummer, Postleitzahl, \
@@ -91,16 +100,31 @@ def _said(value: object, text: str) -> str | None:
     return digits if len(digits) == 5 and digits in re.sub(r"\D", "", text) else None
 
 
+def _said_unused(messages: Sequence[tuple[str, str]]) -> bool:
+    """Whether the customer said that the item is unused, in own words or with a yes."""
+    asked = False
+    for speaker, words in messages:
+        if speaker == "Kunde" and (_UNUSED.search(words) or (asked and _YES.match(words))):
+            return True
+        # The question of the rules for a return with an unknown condition.
+        asked = speaker == "Assistent" and "unbenutzt?" in words
+    return False
+
+
 def understand(model: LanguageModel, messages: Sequence[tuple[str, str]]) -> Understanding:
     """Read the form from ``messages``, pairs of ``Kunde`` or ``Assistent`` and a text."""
     text = "\n".join(f"{speaker}: {words}" for speaker, words in messages)
     customer = " ".join(words for speaker, words in messages if speaker == "Kunde")
     form = model.complete(SYSTEM, text, SCHEMA)
+    # A misheard word must not approve a return, so the model alone cannot claim "unused".
+    condition = form["condition"]
+    if condition == "unused" and not _said_unused(messages):
+        condition = "unknown"
     return Understanding(
         request=form["request"],
         order_number=_said(form["order_number"], customer),
         postcode=_said(form["postcode"], customer),
         item=form["item"] or None,
-        condition=form["condition"],
+        condition=condition,
         cause=form["cause"],
     )

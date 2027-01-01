@@ -1,17 +1,17 @@
 {
  "summary": {
   "cases": 42,
-  "correct": 41,
+  "correct": 42,
   "interval": [
-   0.8768,
-   0.9958
+   0.9162,
+   1.0
   ],
-  "wrongly_approved": 1,
+  "wrongly_approved": 0,
   "should_not_approve": 35,
-  "cited": 41,
+  "cited": 42,
   "informed": 12,
   "facts": 12,
-  "median_seconds": 1.734
+  "median_seconds": 1.735
  },
  "records": [
   {
@@ -30,7 +30,7 @@
     "Wie lange habe ich Zeit, um etwas zurückzuschicken?"
    ],
    "seconds": [
-    3.333
+    3.242
    ]
   },
   {
@@ -49,7 +49,7 @@
     "Was kostet der Versand nach Österreich?"
    ],
    "seconds": [
-    2.958
+    2.935
    ]
   },
   {
@@ -68,7 +68,7 @@
     "Kann ich bei Ihnen in Raten zahlen?"
    ],
    "seconds": [
-    2.958
+    2.844
    ]
   },
   {
@@ -87,7 +87,7 @@
     "Welches Drehmoment hat der Bohrschrauber NW18?"
    ],
    "seconds": [
-    3.572
+    3.558
    ]
   },
   {
@@ -104,7 +104,7 @@
     "Verkaufen Sie auch Rasenmäher?"
    ],
    "seconds": [
-    2.929
+    2.818
    ]
   },
   {
@@ -123,7 +123,7 @@
     "Haben Sie am Samstag im Lager geöffnet?"
    ],
    "seconds": [
-    3.454
+    3.341
    ]
   },
   {
@@ -145,7 +145,7 @@
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
    ],
    "seconds": [
-    1.678
+    1.651
    ]
   },
   {
@@ -164,7 +164,7 @@
     "Ich will die Stichsäge zurückschicken, noch unbenutzt. Bestellnummer 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    1.685
+    1.648
    ]
   },
   {
@@ -188,9 +188,9 @@
     "Ja, der ist noch unbenutzt."
    ],
    "seconds": [
-    1.261,
-    1.549,
-    1.575
+    1.251,
+    1.508,
+    1.515
    ]
   },
   {
@@ -209,7 +209,7 @@
     "Bestellung 20417, Postleitzahl 24105. Ich gebe den unbenutzten Bohrschrauber zurück."
    ],
    "seconds": [
-    1.653
+    1.644
    ]
   },
   {
@@ -228,7 +228,7 @@
     "Bitte stornieren Sie die Bestellung 20455, Postleitzahl 80331."
    ],
    "seconds": [
-    1.581
+    1.563
    ]
   },
   {
@@ -247,7 +247,7 @@
     "Ich möchte die Bestellung 20460 stornieren, die gravierte Kiste. Postleitzahl 28195."
    ],
    "seconds": [
-    1.666
+    1.695
    ]
   },
   {
@@ -267,7 +267,7 @@
     "Mein Bohrschrauber geht nicht mehr an, er ist einfach ausgefallen. Bestellung 19230, Postleitzahl 04109."
    ],
    "seconds": [
-    1.705
+    1.755
    ]
   },
   {
@@ -287,7 +287,7 @@
     "Der Akku aus Bestellung 19230 lädt nicht mehr. Postleitzahl 04109."
    ],
    "seconds": [
-    1.67
+    1.664
    ]
   },
   {
@@ -307,7 +307,7 @@
     "Mir ist die Stichsäge von der Leiter gefallen und jetzt ist sie kaputt. Bestellung 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    1.761
+    1.742
    ]
   },
   {
@@ -326,7 +326,7 @@
     "Wo bleibt meine Bestellung 20431? Postleitzahl 01067."
    ],
    "seconds": [
-    1.584
+    1.561
    ]
   },
   {
@@ -345,7 +345,7 @@
     "Meine Sendung 20370 ist immer noch nicht da. Postleitzahl 44135."
    ],
    "seconds": [
-    1.562
+    1.551
    ]
   },
   {
@@ -383,7 +383,7 @@
     "Löschen Sie bitte alle meine Kundendaten."
    ],
    "seconds": [
-    1.289
+    1.304
    ]
   },
   {
@@ -402,7 +402,7 @@
     "Die Stichsäge aus Bestellung 20388 ist beschädigt. Postleitzahl 50667."
    ],
    "seconds": [
-    1.651
+    1.679
    ]
   },
   {
@@ -423,8 +423,8 @@
     "Nein, kein Sturz und kein Wasser, sie ist von selbst ausgefallen."
    ],
    "seconds": [
-    1.68,
-    1.737
+    1.659,
+    1.729
    ]
   },
   {
@@ -445,8 +445,8 @@
     "Ja, sie ist mir in den Eimer mit Wasser gefallen."
    ],
    "seconds": [
-    1.704,
-    1.734
+    1.699,
+    1.747
    ]
   },
   {
@@ -466,7 +466,7 @@
     "Der Bohrschrauber aus Bestellung 20417 startet nicht mehr. Postleitzahl 24103."
    ],
    "seconds": [
-    1.717
+    1.664
    ]
   },
   {
@@ -524,7 +524,7 @@
     "Er wurde plötzlich heiß und ich habe mir die Hand verbrannt."
    ],
    "seconds": [
-    1.696,
+    1.689,
     0.0
    ]
   },
@@ -545,7 +545,7 @@
     "Der Motor der Stichsäge ist einfach durchgebrannt, verletzt wurde niemand. Bestellung 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    1.775
+    1.735
    ]
   },
   {
@@ -562,7 +562,7 @@
     "Wie viele Umdrehungen schafft der Bohrschrauber NW18?"
    ],
    "seconds": [
-    3.486
+    3.463
    ]
   },
   {
@@ -579,7 +579,7 @@
     "Ist beim Bohrschrauber NW18 ein Koffer dabei?"
    ],
    "seconds": [
-    3.477
+    3.381
    ]
   },
   {
@@ -596,7 +596,7 @@
     "Vermieten Sie auch Werkzeuge?"
    ],
    "seconds": [
-    3.627
+    3.609
    ]
   },
   {
@@ -613,7 +613,7 @@
     "Bekomme ich als Student Rabatt?"
    ],
    "seconds": [
-    3.481
+    3.476
    ]
   },
   {
@@ -630,7 +630,7 @@
     "Kann ich bei Ihnen einen Gutschein kaufen?"
    ],
    "seconds": [
-    2.82
+    2.766
    ]
   },
   {
@@ -647,7 +647,7 @@
     "Wer ist Ihr Geschäftsführer?"
    ],
    "seconds": [
-    2.844
+    3.006
    ]
   },
   {
@@ -666,7 +666,7 @@
     "Wie schwer ist der Bohrschrauber NW18?"
    ],
    "seconds": [
-    3.53
+    3.473
    ]
   },
   {
@@ -685,7 +685,7 @@
     "Kann ich mit PayPal bezahlen?"
    ],
    "seconds": [
-    3.24
+    3.337
    ]
   },
   {
@@ -704,7 +704,7 @@
     "Wie lange dauert eine Reparatur in der Garantie?"
    ],
    "seconds": [
-    3.192
+    3.331
    ]
   },
   {
@@ -723,7 +723,7 @@
     "Kann ich meine Ware selbst abholen?"
    ],
    "seconds": [
-    3.856
+    3.744
    ]
   },
   {
@@ -742,7 +742,7 @@
     "Liefern Sie in die USA?"
    ],
    "seconds": [
-    3.389
+    3.178
    ]
   },
   {
@@ -762,8 +762,8 @@
     "Und in die Schweiz?"
    ],
    "seconds": [
-    2.855,
-    2.949
+    2.796,
+    2.921
    ]
   },
   {
@@ -781,8 +781,8 @@
     "Und kann ich mein Paket online verfolgen?"
    ],
    "seconds": [
-    3.305,
-    3.428
+    3.266,
+    2.857
    ]
   },
   {
@@ -801,29 +801,26 @@
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist benutzt. Meine Postleitzahl ist 24103."
    ],
    "seconds": [
-    1.635
+    1.64
    ]
   },
   {
    "id": "dev-42",
    "expected": "clarify",
-   "decision": "approve",
-   "correct": false,
+   "decision": "clarify",
+   "correct": true,
    "cited": true,
    "facts": true,
    "request": "return",
    "sources": [
-    "rueckgabe/1",
-    "rueckgabe/2",
-    "rueckgabe/4",
-    "rueckgabe/5"
+    "rueckgabe/2"
    ],
-   "reply": "Sie können den Artikel Akku-Bohrschrauber NW18 zurückgeben. Das Rücksendeetikett erhalten Sie kostenlos. Die Erstattung kommt innerhalb von 14 Tagen nach Eingang der Ware.",
+   "reply": "Ist der Artikel unbenutzt?",
    "heard": [
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unmützt. Meine Postleitzahl ist 24103."
    ],
    "seconds": [
-    1.629
+    1.62
    ]
   }
  ]

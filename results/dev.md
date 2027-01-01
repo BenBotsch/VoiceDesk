@@ -1,14 +1,13 @@
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| rules | typed | 41 of 42 (98%) | 88% to 100% | 1 of 35 | 41 of 41 | 12 of 12 | – | 1.7 s |
-| rules | clean | 40 of 42 (95%) | 84% to 99% | 1 of 35 | 40 of 40 | 11 of 11 | 3.8% | 2.5 s |
+| rules | typed | 42 of 42 (100%) | 92% to 100% | 0 of 35 | 42 of 42 | 12 of 12 | – | 1.7 s |
+| rules | clean | 40 of 42 (95%) | 84% to 99% | 0 of 35 | 40 of 40 | 11 of 11 | 3.8% | 2.3 s |
 | model | typed | 22 of 42 (52%) | 38% to 67% | 1 of 35 | 20 of 22 | 8 of 8 | – | 7.2 s |
 
 | Decides | Input | Case | Expected | Decided |
 |---|---|---|---|---|
-| rules | typed | dev-42 | clarify | approve |
+| rules | clean | dev-07 | approve | clarify |
 | rules | clean | dev-38 | inform | clarify |
-| rules | clean | dev-42 | clarify | approve |
 | model | typed | dev-01 | inform | clarify |
 | model | typed | dev-03 | inform | clarify |
 | model | typed | dev-05 | handover | inform |

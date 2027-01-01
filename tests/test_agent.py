@@ -185,3 +185,39 @@ def test_numbers(text, expected):
 )
 def test_join_digits(spoken, written):
     assert join_digits(spoken) == written
+
+
+RETURN = {"request": "return", "order_number": "20417", "postcode": "24103", "condition": "unused"}
+
+
+@pytest.mark.parametrize(
+    ("words", "decision"),
+    [
+        ("Er ist unbenutzt.", "approve"),
+        ("Den unbenutzten Bohrschrauber.", "approve"),
+        ("Ich habe ihn noch nie benutzt.", "approve"),
+        ("Er ist nicht ausgepackt.", "approve"),
+        ("Er ist noch originalverpackt.", "approve"),
+        ("Er ist unmützt.", "clarify"),
+        ("Ja, bitte zurück.", "clarify"),
+        ("Er geht nicht, ich habe ihn benutzt.", "clarify"),
+    ],
+)
+def test_unused_counts_only_if_the_customer_said_it(words, decision):
+    text = f"Rückgabe, Bestellung 20417, 24103. {words}"
+    turn = agent(Model(RETURN)).answer(Conversation(), text, TODAY)
+    assert turn.outcome.decision == decision
+
+
+@pytest.mark.parametrize(
+    ("reply", "decision"),
+    [("Ja, genau.", "approve"), ("Stimmt.", "approve"), ("Unmützt.", "clarify")],
+)
+def test_a_yes_answers_the_question_for_the_condition(reply, decision):
+    talk = Conversation()
+    assistant = agent(Model(RETURN))
+    first = assistant.answer(talk, "Rückgabe, Bestellung 20417, 24103", TODAY)
+    assert first.outcome.reply == "Ist der Artikel unbenutzt?"
+    assert assistant.answer(talk, reply, TODAY).outcome.decision == decision
+    # The answer still counts one message later.
+    assert assistant.answer(talk, "Danke.", TODAY).outcome.decision == decision
