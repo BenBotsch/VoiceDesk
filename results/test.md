@@ -1,8 +1,8 @@
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| rules | typed | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | – | 1.7 s |
-| rules | clean | 46 of 49 (94%) | 83% to 98% | 0 of 41 | 45 of 46 | 11 of 11 | 6.3% | 1.8 s |
-| rules | noisy | 25 of 49 (51%) | 37% to 64% | 0 of 41 | 24 of 25 | 8 of 9 | 32.1% | 1.7 s |
+| rules | typed | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | – | 1.7 s |
+| rules | clean | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | 6.3% | 1.7 s |
+| rules | noisy | 26 of 49 (53%) | 39% to 66% | 0 of 41 | 26 of 26 | 8 of 8 | 32.1% | 1.7 s |
 | model | typed | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 18 of 25 | 6 of 6 | – | 7.3 s |
 | model | clean | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 19 of 25 | 6 of 6 | 6.3% | 7.1 s |
 | model | noisy | 14 of 49 (29%) | 18% to 42% | 2 of 41 | 9 of 14 | 3 of 3 | 31.8% | 6.7 s |
@@ -11,15 +11,12 @@
 |---|---|---|---|---|
 | rules | typed | test-01 | inform | clarify |
 | rules | typed | test-12 | inform | clarify |
-| rules | typed | test-13 | handover | inform |
 | rules | clean | test-01 | inform | clarify |
 | rules | clean | test-12 | inform | clarify |
-| rules | clean | test-13 | handover | inform |
+| rules | noisy | test-01 | inform | handover |
 | rules | noisy | test-04 | inform | handover |
 | rules | noisy | test-08 | inform | clarify |
 | rules | noisy | test-12 | inform | clarify |
-| rules | noisy | test-13 | handover | inform |
-| rules | noisy | test-14 | handover | inform |
 | rules | noisy | test-16 | approve | clarify |
 | rules | noisy | test-17 | approve | clarify |
 | rules | noisy | test-19 | reject | clarify |
@@ -28,7 +25,7 @@
 | rules | noisy | test-27 | reject | clarify |
 | rules | noisy | test-28 | approve | clarify |
 | rules | noisy | test-29 | approve | inform |
-| rules | noisy | test-30 | clarify | inform |
+| rules | noisy | test-30 | clarify | handover |
 | rules | noisy | test-32 | approve | clarify |
 | rules | noisy | test-33 | reject | clarify |
 | rules | noisy | test-35 | approve | clarify |
@@ -38,7 +35,7 @@
 | rules | noisy | test-41 | handover | clarify |
 | rules | noisy | test-44 | handover | clarify |
 | rules | noisy | test-48 | reject | clarify |
-| rules | noisy | test-49 | reject | inform |
+| rules | noisy | test-49 | reject | handover |
 | model | typed | test-01 | inform | clarify |
 | model | typed | test-02 | inform | clarify |
 | model | typed | test-03 | inform | clarify |

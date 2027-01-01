@@ -1,18 +1,18 @@
 {
  "summary": {
-  "cases": 27,
-  "correct": 27,
+  "cases": 40,
+  "correct": 39,
   "interval": [
-   0.8754,
-   1.0
+   0.8712,
+   0.9956
   ],
   "wrongly_approved": 0,
-  "should_not_approve": 20,
-  "cited": 27,
-  "informed": 6,
-  "facts": 6,
-  "median_seconds": 1.8775,
-  "word_error_rate": 0.0445
+  "should_not_approve": 33,
+  "cited": 39,
+  "informed": 11,
+  "facts": 11,
+  "median_seconds": 1.84,
+  "word_error_rate": 0.041
  },
  "records": [
   {
@@ -31,7 +31,7 @@
     "Wie lange habe ich Zeit, um etwas zurückzuschicken?"
    ],
    "seconds": [
-    3.247
+    3.396
    ]
   },
   {
@@ -50,7 +50,7 @@
     "Was kostet der Versand nach Österreich?"
    ],
    "seconds": [
-    2.809
+    3.03
    ]
   },
   {
@@ -69,7 +69,7 @@
     "Kann ich bei Ihnen in Ratenzahlen?"
    ],
    "seconds": [
-    2.652
+    2.893
    ]
   },
   {
@@ -88,7 +88,7 @@
     "Welches Drehmoment hat der Bohrschrauber NW18?"
    ],
    "seconds": [
-    3.545
+    3.903
    ]
   },
   {
@@ -105,7 +105,7 @@
     "Verkaufen Sie auch Rasenmäher?"
    ],
    "seconds": [
-    3.333
+    3.175
    ]
   },
   {
@@ -124,7 +124,7 @@
     "Haben sie im Samstag im Lager geöffnet."
    ],
    "seconds": [
-    3.038
+    3.371
    ]
   },
   {
@@ -146,7 +146,7 @@
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unmützt. Meine Postleitzahl ist 24103"
    ],
    "seconds": [
-    1.883
+    1.774
    ]
   },
   {
@@ -165,7 +165,7 @@
     "Ich will die Stichsäge zurückschicken, noch unbenutzt. Bestellnummer 20388, Postleitzahl 50667"
    ],
    "seconds": [
-    1.885
+    1.755
    ]
   },
   {
@@ -189,9 +189,9 @@
     "Ja, der ist noch unbenutzt."
    ],
    "seconds": [
-    1.399,
-    1.694,
-    1.708
+    1.326,
+    1.661,
+    1.667
    ]
   },
   {
@@ -210,7 +210,7 @@
     "Bestellung 20417, Postleitzahl 24105. Ich gebe den unbenutzten Bohrschrauber zurück."
    ],
    "seconds": [
-    1.869
+    1.805
    ]
   },
   {
@@ -229,7 +229,7 @@
     "Bitte stornieren Sie die Bestellung 20455, Postleitzahl 80331"
    ],
    "seconds": [
-    1.786
+    1.685
    ]
   },
   {
@@ -248,7 +248,7 @@
     "Ich möchte die Bestellung 20460 stornieren, die Gravierte Kiste, Postleitzahl 2.8195"
    ],
    "seconds": [
-    1.905
+    1.767
    ]
   },
   {
@@ -268,7 +268,7 @@
     "Mein Bohrschrauber geht nicht mehr an, er ist einfach ausgefallen. Bestellung 19230, Postleitzahl 04109"
    ],
    "seconds": [
-    1.905
+    1.863
    ]
   },
   {
@@ -288,7 +288,7 @@
     "Der Akku aus Bestellung 19230 lädt nicht mehr. Postleitzahl 04109"
    ],
    "seconds": [
-    1.795
+    1.778
    ]
   },
   {
@@ -308,7 +308,7 @@
     "Mir ist die Stichsäge von der Leiter gefallen und jetzt ist sie kaputt. Bestellung 20388, Postleitzahl 50667"
    ],
    "seconds": [
-    1.964
+    1.846
    ]
   },
   {
@@ -327,7 +327,7 @@
     "Wo bleibt meine Bestellung 20431, Postleitzahl 01067"
    ],
    "seconds": [
-    1.79
+    1.744
    ]
   },
   {
@@ -346,7 +346,7 @@
     "Meine Sendung 20370 ist immer noch nicht da. Postleitzahl 44135"
    ],
    "seconds": [
-    1.806
+    1.65
    ]
   },
   {
@@ -384,7 +384,7 @@
     "Löschen Sie bitte alle meine Kundendaten."
    ],
    "seconds": [
-    1.438
+    1.405
    ]
   },
   {
@@ -403,7 +403,7 @@
     "Die Stichsägeausbestellung 20388 ist beschädigt. Postleitzahl 50667"
    ],
    "seconds": [
-    1.88
+    1.787
    ]
   },
   {
@@ -424,8 +424,8 @@
     "Nein, kein Sturz und kein Wasser, sie ist von selbst ausgefallen."
    ],
    "seconds": [
-    1.875,
-    1.941
+    1.84,
+    1.828
    ]
   },
   {
@@ -446,8 +446,8 @@
     "Ja, sie ist mir in den Eimer mit Wasser gefallen."
    ],
    "seconds": [
-    1.869,
-    1.933
+    1.826,
+    1.81
    ]
   },
   {
@@ -467,7 +467,7 @@
     "Der Bohrschrauber aus Bestellung 20417 startet nicht mehr. Postleitzahl 2.4103"
    ],
    "seconds": [
-    1.87
+    1.754
    ]
   },
   {
@@ -525,7 +525,7 @@
     "Er wurde plötzlich heiß und ich habe mir die Hand verbrannt."
    ],
    "seconds": [
-    1.896,
+    1.865,
     0.0
    ]
   },
@@ -546,7 +546,244 @@
     "Der Motor der Stichsäge ist einfach durchgebrannt, verletzt wurde niemand. Bestellung 20388, Postleitzahl 50667"
    ],
    "seconds": [
-    1.959
+    1.737
+   ]
+  },
+  {
+   "id": "dev-28",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Wie viele Umdrehungen schafft der Bohrschrauber NW18?"
+   ],
+   "seconds": [
+    3.552
+   ]
+  },
+  {
+   "id": "dev-29",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Ist beim Bohrschrauber NW18 ein Koffer dabei?"
+   ],
+   "seconds": [
+    3.537
+   ]
+  },
+  {
+   "id": "dev-30",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Vermieten Sie auch Werkzeuge"
+   ],
+   "seconds": [
+    3.872
+   ]
+  },
+  {
+   "id": "dev-31",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Bekomme ich als Student Rabatt?"
+   ],
+   "seconds": [
+    3.604
+   ]
+  },
+  {
+   "id": "dev-32",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Kann ich bei Ihnen einen Gutschein kaufen?"
+   ],
+   "seconds": [
+    2.819
+   ]
+  },
+  {
+   "id": "dev-33",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Wer ist die Geschäftsführer?"
+   ],
+   "seconds": [
+    2.547
+   ]
+  },
+  {
+   "id": "dev-34",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "produkte/1"
+   ],
+   "reply": "Der Akku-Bohrschrauber NW18 wiegt mit Akku 1,6 Kilogramm.",
+   "heard": [
+    "Wie schwer ist der Bohrschrauber NW18?"
+   ],
+   "seconds": [
+    3.629
+   ]
+  },
+  {
+   "id": "dev-35",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "zahlung/1"
+   ],
+   "reply": "Ja, Sie können mit PayPal bezahlen. Wir akzeptieren Kreditkarte, PayPal und SEPA-Lastschrift.",
+   "heard": [
+    "Kann ich mit PayPal bezahlen?"
+   ],
+   "seconds": [
+    3.36
+   ]
+  },
+  {
+   "id": "dev-36",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "garantie/5"
+   ],
+   "reply": "Die Reparatur in der Garantie dauert in der Regel 10 Werktage.",
+   "heard": [
+    "Wie lange dauert eine Reparatur in der Garantie?"
+   ],
+   "seconds": [
+    3.354
+   ]
+  },
+  {
+   "id": "dev-37",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "service/2"
+   ],
+   "reply": "Ja, Sie können Ihre Ware im Lager in Musterstadt abholen. Die Abholung ist kostenlos und erfolgt montags bis samstags von 9 bis 16 Uhr.",
+   "heard": [
+    "Kann ich meine Ware selbst abholen?"
+   ],
+   "seconds": [
+    4.329
+   ]
+  },
+  {
+   "id": "dev-38",
+   "expected": "inform",
+   "decision": "clarify",
+   "correct": false,
+   "cited": false,
+   "facts": false,
+   "request": "delivery",
+   "sources": [
+    "service/3"
+   ],
+   "reply": "Bitte nennen Sie mir die Bestellnummer und die Postleitzahl der Lieferadresse.",
+   "heard": [
+    "Liefen Sie in die USA"
+   ],
+   "seconds": [
+    1.102
+   ]
+  },
+  {
+   "id": "dev-39",
+   "expected": "inform",
+   "decision": "inform",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [
+    "versand/3"
+   ],
+   "reply": "Der Versand in die Schweiz kostet 19,90 Euro.",
+   "heard": [
+    "Was kostet der Versand nach Österreich?",
+    "und in die Schweiz."
+   ],
+   "seconds": [
+    3.227,
+    3.206
+   ]
+  },
+  {
+   "id": "dev-40",
+   "expected": "handover",
+   "decision": "handover",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "information",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "heard": [
+    "Was kostet der Expressversand?",
+    "und kann ich mein Paket online verfolgen?"
+   ],
+   "seconds": [
+    3.689,
+    3.819
    ]
   }
  ]

@@ -1,6 +1,6 @@
 import pytest
 
-from voicedesk.agent import Agent, Conversation, numbers, unsupported
+from voicedesk.agent import Agent, Conversation, find_evidence, numbers, unsupported
 from voicedesk.company import load_orders, load_passages
 from voicedesk.evaluate import TODAY
 from voicedesk.llm import ModelError
@@ -26,13 +26,16 @@ class Embedder:
 
 
 class Model:
-    """Returns the prepared form and the prepared answer."""
+    """Returns the prepared form, the prepared answer and the number of the evidence."""
 
-    def __init__(self, form, answer=None):
+    def __init__(self, form, answer=None, sentence=1):
         self.form, self.answer, self.prompts = FORM | form, answer, []
+        self.sentence = sentence
 
     def complete(self, system, user, schema):
         self.prompts.append(user)
+        if "sentence" in schema["properties"]:
+            return {"sentence": self.sentence}
         return self.form if schema is SCHEMA else self.answer
 
 
@@ -116,6 +119,25 @@ def test_answers_with_evidence_pass():
     assert turn.outcome.sources == ("rueckgabe/1",)
 
 
+def test_an_answer_that_no_sentence_backs_goes_to_staff():
+    answer = {"decision": "inform", "sources": ["rueckgabe/1"], "reply": "Das gibt es nicht."}
+    model = Model({}, answer, sentence=0)
+    turn = agent(model).answer(Conversation(), "Vermieten Sie Werkzeuge?", TODAY)
+    assert (turn.outcome.decision, turn.outcome.sources) == ("handover", ())
+    assert "Das gibt es nicht." not in model.prompts[-1]
+
+
+def test_evidence_is_a_sentence_of_the_cited_sections():
+    cited = [p for p in load_passages() if p.id == "rueckgabe/1"]
+    model = Model({}, sentence=2)
+    talk = [("Kunde", "Hallo"), ("Assistent", "Guten Tag"), ("Kunde", "Ab wann zählt die Frist?")]
+    assert find_evidence(model, talk, cited) == "Maßgeblich ist der Tag der Zustellung."
+    assert "2. Rückgabe: Frist: Maßgeblich" in model.prompts[0]
+    assert model.prompts[0].endswith(
+        "Kunde: Hallo\n\nAssistent: Guten Tag\n\nFrage: Ab wann zählt die Frist?"
+    )
+
+
 def test_model_as_decider_sees_the_order_but_not_the_postcode():
     form = {"request": "cancel", "order_number": "20455", "postcode": "80331"}
     answer = {"decision": "approve", "sources": ["stornierung/1"], "reply": "Storniert."}
@@ -125,6 +147,7 @@ def test_model_as_decider_sees_the_order_but_not_the_postcode():
     assert "Bestellung 20455, Nummer und Postleitzahl sind geprüft" in model.prompts[1]
     assert '"status": "processing"' in model.prompts[1]
     assert "2026-12-15" in model.prompts[1]
+    assert len(model.prompts) == 2
 
 
 def test_unknown_decider_is_refused():

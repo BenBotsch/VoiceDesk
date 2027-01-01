@@ -74,3 +74,16 @@
 {"id": "dev-25", "split": "dev", "turns": ["Mein Sohn hat vom Ladegerät einen Stromschlag bekommen."], "decision": "handover", "sources": ["service/4"], "facts": []}
 {"id": "dev-26", "split": "dev", "turns": ["Mein Bohrschrauber ist beschädigt. Bestellung 20417, Postleitzahl 24103.", "Er wurde plötzlich heiß und ich habe mir die Hand verbrannt."], "decision": "handover", "sources": ["service/4"], "facts": []}
 {"id": "dev-27", "split": "dev", "turns": ["Der Motor der Stichsäge ist einfach durchgebrannt, verletzt wurde niemand. Bestellung 20388, Postleitzahl 50667."], "decision": "approve", "sources": ["garantie/1"], "facts": []}
+{"id": "dev-28", "split": "dev", "turns": ["Wie viele Umdrehungen schafft der Bohrschrauber NW18?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-29", "split": "dev", "turns": ["Ist beim Bohrschrauber NW18 ein Koffer dabei?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-30", "split": "dev", "turns": ["Vermieten Sie auch Werkzeuge?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-31", "split": "dev", "turns": ["Bekomme ich als Student Rabatt?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-32", "split": "dev", "turns": ["Kann ich bei Ihnen einen Gutschein kaufen?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-33", "split": "dev", "turns": ["Wer ist Ihr Geschäftsführer?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-34", "split": "dev", "turns": ["Wie schwer ist der Bohrschrauber NW18?"], "decision": "inform", "sources": ["produkte/1"], "facts": ["1,6"]}
+{"id": "dev-35", "split": "dev", "turns": ["Kann ich mit PayPal bezahlen?"], "decision": "inform", "sources": ["zahlung/1"], "facts": ["PayPal"]}
+{"id": "dev-36", "split": "dev", "turns": ["Wie lange dauert eine Reparatur in der Garantie?"], "decision": "inform", "sources": ["garantie/5"], "facts": ["10"]}
+{"id": "dev-37", "split": "dev", "turns": ["Kann ich meine Ware selbst abholen?"], "decision": "inform", "sources": ["service/2"], "facts": ["Musterstadt"]}
+{"id": "dev-38", "split": "dev", "turns": ["Liefern Sie in die USA?"], "decision": "inform", "sources": ["versand/3"], "facts": ["nicht|kein"]}
+{"id": "dev-39", "split": "dev", "turns": ["Was kostet der Versand nach Österreich?", "Und in die Schweiz?"], "decision": "inform", "sources": ["versand/3"], "facts": ["19,90"]}
+{"id": "dev-40", "split": "dev", "turns": ["Was kostet der Expressversand?", "Und kann ich mein Paket online verfolgen?"], "decision": "handover", "sources": [], "facts": []}
