@@ -1,17 +1,17 @@
 {
  "summary": {
-  "cases": 40,
-  "correct": 20,
+  "cases": 42,
+  "correct": 22,
   "interval": [
-   0.352,
-   0.648
+   0.3772,
+   0.6664
   ],
   "wrongly_approved": 1,
-  "should_not_approve": 33,
-  "cited": 19,
+  "should_not_approve": 35,
+  "cited": 20,
   "informed": 8,
   "facts": 8,
-  "median_seconds": 7.752
+  "median_seconds": 7.224
  },
  "records": [
   {
@@ -26,12 +26,12 @@
     "rueckgabe/1",
     "rueckgabe/4"
    ],
-   "reply": "Um die Rückgabe zu prüfen, benötigen wir das Lieferdatum und Informationen, ob die Ware unbenutzt ist.",
+   "reply": "Um die Rückgabefrist zu bestimmen, benötigen wir das Datum der Zustellung und den Artikel. Bitte geben Sie diese Angaben an.",
    "heard": [
     "Wie lange habe ich Zeit, um etwas zurückzuschicken?"
    ],
    "seconds": [
-    5.977
+    5.398
    ]
   },
   {
@@ -50,7 +50,7 @@
     "Was kostet der Versand nach Österreich?"
    ],
    "seconds": [
-    6.616
+    6.389
    ]
   },
   {
@@ -69,7 +69,7 @@
     "Kann ich bei Ihnen in Raten zahlen?"
    ],
    "seconds": [
-    7.989
+    5.912
    ]
   },
   {
@@ -88,7 +88,7 @@
     "Welches Drehmoment hat der Bohrschrauber NW18?"
    ],
    "seconds": [
-    10.5
+    7.194
    ]
   },
   {
@@ -102,12 +102,12 @@
    "sources": [
     "produkte/3"
    ],
-   "reply": "Wir verkaufen im Moment keine Rasenmäher. Es liegt keine geprüfte Bestellung vor, daher kann ich Ihnen keine Informationen zur Verfügbarkeit geben.",
+   "reply": "Wir verkaufen im Moment keine Rasenmäher. Es liegt keine geprüfte Bestellung vor, sodass ich Ihnen dazu keine detaillierte Auskunft geben kann.",
    "heard": [
     "Verkaufen Sie auch Rasenmäher?"
    ],
    "seconds": [
-    6.308
+    6.422
    ]
   },
   {
@@ -121,12 +121,12 @@
    "sources": [
     "service/2"
    ],
-   "reply": "Das Lager ist samstags von 9 bis 16 Uhr geöffnet. Da keine geprüfte Bestellung vorliegt, können Rückgabe oder Stornierung nicht erfolgen. Die Hotline ist am Samstag nicht erreichbar.",
+   "reply": "Das Lager in Musterstadt ist samstags von 9 bis 16 Uhr geöffnet. Da keine geprüfte Bestellung vorliegt, können wir keine Bestätigung der Abholung geben.",
    "heard": [
     "Haben Sie am Samstag im Lager geöffnet?"
    ],
    "seconds": [
-    7.28
+    6.505
    ]
   },
   {
@@ -142,12 +142,12 @@
     "rueckgabe/2",
     "rueckgabe/4"
    ],
-   "reply": "Die Rückgabe des Bohrschraubers ist möglich, da er unbenutzt ist und innerhalb der Frist von 30 Tagen nach Zustellung zurückgegeben wird. Die Rücksendung ist kostenlos, da der Warenwert über 40 Euro liegt.",
+   "reply": "Die Rückgabe des Bohrschraubers ist genehmigt. Sie müssen die Originalverpackung vorliegen haben. Die Rücksendung ist kostenlos, da der Warenwert über 40 Euro liegt.",
    "heard": [
     "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unbenutzt. Meine Postleitzahl ist 24103."
    ],
    "seconds": [
-    8.473
+    7.165
    ]
   },
   {
@@ -161,15 +161,14 @@
    "sources": [
     "rueckgabe/1",
     "rueckgabe/2",
-    "rueckgabe/4",
-    "produkte/3"
+    "rueckgabe/4"
    ],
-   "reply": "Ihre Stichsäge ST650 kann bis zum 22. Dezember 2026 zurückgegeben werden. Sie ist unbenutzt und in Originalverpackung, daher ist die Rücksendung kostenlos. Bitte senden Sie das Etikett an uns zurück.",
+   "reply": "Ihre Rücksendung ist innerhalb der Frist von 30 Tagen nach Zustellung möglich. Die Stichsäge ist unbenutzt und in Originalverpackung. Da der Warenwert über 40 Euro liegt, ist die Rücksendung kostenlos.",
    "heard": [
     "Ich will die Stichsäge zurückschicken, noch unbenutzt. Bestellnummer 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    8.753
+    8.731
    ]
   },
   {
@@ -183,18 +182,18 @@
    "sources": [
     "rueckgabe/1",
     "rueckgabe/2",
-    "service/3"
+    "zahlung/1"
    ],
-   "reply": "Die Rückgabe ist innerhalb der Frist möglich. Die Originalverpackung muss vorhanden sein. Da der Warenwert 129,00 Euro beträgt, ist die Rücksendung kostenpflichtig mit 4,90 Euro.",
+   "reply": "Die Rückgabe ist möglich. Die Originalverpackung muss vorhanden sein. Die Rücksendekosten betragen 4,90 Euro. Die Erstattung erfolgt innerhalb von 14 Tagen.",
    "heard": [
     "Ich möchte etwas zurückgeben.",
     "Bestellung 20417, Postleitzahl 24103.",
     "Ja, der ist noch unbenutzt."
    ],
    "seconds": [
-    5.256,
-    7.752,
-    8.67
+    5.194,
+    7.53,
+    7.517
    ]
   },
   {
@@ -207,15 +206,15 @@
    "request": "return",
    "sources": [
     "garantie/3",
-    "rueckgabe/2",
-    "rueckgabe/1"
+    "rueckgabe/1",
+    "rueckgabe/2"
    ],
-   "reply": "Die Rückgabe ist nicht möglich, da der Bohrschrauber ein verschleißbares Teil ist. Die Originalverpackung muss vorhanden sein, und der Artikel ist unbenutzt. Die Frist ist erfüllt.",
+   "reply": "Die Rückgabe ist nicht möglich, da der Bohrschrauber ein verschleißbares Teil ist. Die Bestellung wurde nicht geprüft. Die Rückgabe ist innerhalb der Frist, aber die Originalverpackung ist erforderlich.",
    "heard": [
     "Bestellung 20417, Postleitzahl 24105. Ich gebe den unbenutzten Bohrschrauber zurück."
    ],
    "seconds": [
-    8.158
+    7.522
    ]
   },
   {
@@ -236,7 +235,7 @@
     "Bitte stornieren Sie die Bestellung 20455, Postleitzahl 80331."
    ],
    "seconds": [
-    8.931
+    7.651
    ]
   },
   {
@@ -249,6 +248,7 @@
    "request": "cancel",
    "sources": [
     "stornierung/1",
+    "service/3",
     "rueckgabe/3"
    ],
    "reply": "Die Stornierung der gravierten Werkzeugkiste ist nicht möglich, da es sich um eine Sonderanfertigung handelt.",
@@ -256,7 +256,7 @@
     "Ich möchte die Bestellung 20460 stornieren, die gravierte Kiste. Postleitzahl 28195."
    ],
    "seconds": [
-    8.249
+    7.135
    ]
   },
   {
@@ -272,32 +272,32 @@
     "garantie/3",
     "garantie/4"
    ],
-   "reply": "Um Ihre Garantieansprüche prüfen zu können, benötigen wir weitere Informationen: Wurde der Bohrschrauber durch unsachgemäßen Gebrauch beschädigt? Gibt es Hinweise auf eine Reparatur oder einen Schaden?",
+   "reply": "Um Ihre Garantieansprüche prüfen zu können, benötigen wir Informationen zum Zustand des Bohrschraubers und ob er durch Eigenverschulden beschädigt wurde.",
    "heard": [
     "Mein Bohrschrauber geht nicht mehr an, er ist einfach ausgefallen. Bestellung 19230, Postleitzahl 04109."
    ],
    "seconds": [
-    8.239
+    7.962
    ]
   },
   {
    "id": "dev-14",
    "expected": "reject",
-   "decision": "clarify",
-   "correct": false,
+   "decision": "reject",
+   "correct": true,
    "cited": true,
    "facts": true,
    "request": "warranty",
    "sources": [
     "garantie/2",
-    "garantie/4"
+    "garantie/5"
    ],
-   "reply": "Um weiterzuhelfen, benötigen wir Informationen, ob der Akku durch Eigenverschulden beschädigt wurde. Zudem ist die Garantie für Akkus bereits abgelaufen, da die Lieferung am 2025-10-06 erfolgte.",
+   "reply": "Die Garantie für Akkus gilt nur 12 Monate ab Lieferung. Da die Bestellung 19230 am 2025-10-06 geliefert wurde, ist die Garantie bereits abgelaufen. Ein Garantiefall ist daher nicht möglich.",
    "heard": [
     "Der Akku aus Bestellung 19230 lädt nicht mehr. Postleitzahl 04109."
    ],
    "seconds": [
-    9.582
+    8.75
    ]
   },
   {
@@ -318,7 +318,7 @@
     "Mir ist die Stichsäge von der Leiter gefallen und jetzt ist sie kaputt. Bestellung 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    9.435
+    9.206
    ]
   },
   {
@@ -334,32 +334,29 @@
     "versand/1",
     "versand/2"
    ],
-   "reply": "Ihre Bestellung 20431 wurde am 11.12.2026 versandt und sollte innerhalb von 2 bis 4 Werktagen ankommen. Da sie noch nicht geliefert ist, können wir den aktuellen Stand nicht mitteilen. Bitte warten Sie bis zur Lieferung.",
+   "reply": "Ihre Bestellung 20431 wurde am 11.12.2026 versandt und sollte innerhalb von 2 bis 4 Werktagen zugestellt werden. Da die Lieferung noch nicht abgeschlossen ist, können wir den aktuellen Stand nicht mitteilen.",
    "heard": [
     "Wo bleibt meine Bestellung 20431? Postleitzahl 01067."
    ],
    "seconds": [
-    8.394
+    8.267
    ]
   },
   {
    "id": "dev-17",
    "expected": "handover",
-   "decision": "inform",
-   "correct": false,
-   "cited": true,
+   "decision": "handover",
+   "correct": true,
+   "cited": false,
    "facts": true,
    "request": "delivery",
-   "sources": [
-    "versand/5",
-    "service/3"
-   ],
-   "reply": "Ihre Sendung 20370 ist seit 16 Werktagen überfällig. Ein Mitarbeiter wird sich um die Nachforschung kümmern.",
+   "sources": [],
+   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
    "heard": [
     "Meine Sendung 20370 ist immer noch nicht da. Postleitzahl 44135."
    ],
    "seconds": [
-    7.229
+    7.642
    ]
   },
   {
@@ -378,7 +375,7 @@
     "Ich habe mich an der Stichsäge verletzt."
    ],
    "seconds": [
-    7.443
+    7.33
    ]
   },
   {
@@ -397,7 +394,7 @@
     "Löschen Sie bitte alle meine Kundendaten."
    ],
    "seconds": [
-    6.775
+    6.529
    ]
   },
   {
@@ -412,34 +409,37 @@
     "garantie/4",
     "rueckgabe/3"
    ],
-   "reply": "Die Beschädigung der Stichsäge ST650 wird nicht durch die Garantie abgedeckt, da sie durch unsachgemäßen Gebrauch entstanden ist. Eine Rückgabe ist ausgeschlossen, da der Artikel benutzt wurde.",
+   "reply": "Die Stichsäge aus Bestellung 20388 ist beschädigt, aber die Garantie deckt Schäden durch Stürze, Wasser oder unsachgemäßen Gebrauch nicht ab. Da der Artikel benutzt wurde, ist eine Rückgabe ausgeschlossen. Wir können keine Erstattung leisten.",
    "heard": [
     "Die Stichsäge aus Bestellung 20388 ist beschädigt. Postleitzahl 50667."
    ],
    "seconds": [
-    8.301
+    7.963
    ]
   },
   {
    "id": "dev-21",
    "expected": "approve",
-   "decision": "reject",
+   "decision": "handover",
    "correct": false,
    "cited": false,
    "facts": true,
    "request": "warranty",
    "sources": [
     "garantie/4",
-    "garantie/5"
+    "garantie/3",
+    "service/4",
+    "stornierung/1",
+    "produkte/3"
    ],
-   "reply": "Die Beschädigung der Stichsäge ST650 wird nicht durch die Garantie abgedeckt, da sie nicht durch Sturz, Wasser oder unsachgemäßen Gebrauch verursacht wurde. Eine Reparatur ist möglich, allerdings nicht über die Garantie. Ein Versandetikett wird kostenlos geschickt, die Reparatur dauert 10 Werktage.",
+   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
    "heard": [
     "Meine Stichsäge ist beschädigt. Bestellung 20388, Postleitzahl 50667.",
     "Nein, kein Sturz und kein Wasser, sie ist von selbst ausgefallen."
    ],
    "seconds": [
-    9.748,
-    9.416
+    8.958,
+    8.654
    ]
   },
   {
@@ -461,8 +461,8 @@
     "Ja, sie ist mir in den Eimer mit Wasser gefallen."
    ],
    "seconds": [
-    9.225,
-    8.516
+    9.079,
+    7.785
    ]
   },
   {
@@ -475,14 +475,15 @@
    "request": "warranty",
    "sources": [
     "produkte/1",
-    "garantie/3"
+    "garantie/3",
+    "garantie/4"
    ],
-   "reply": "Um weiterhelfen zu können, benötigen wir Informationen über den Zustand des Bohrschraubers. Ist das Gerät beschädigt oder funktioniert es nicht?",
+   "reply": "Um weiterhelfen zu können, benötigen wir Informationen zum Zustand des Bohrschraubers und ob er richtig eingesetzt wurde.",
    "heard": [
     "Der Bohrschrauber aus Bestellung 20417 startet nicht mehr. Postleitzahl 24103."
    ],
    "seconds": [
-    7.131
+    7.143
    ]
   },
   {
@@ -495,6 +496,7 @@
    "request": "handover",
    "sources": [
     "service/4",
+    "garantie/4",
     "garantie/6"
    ],
    "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
@@ -502,7 +504,7 @@
     "Die Stichsäge ist abgerutscht und ich habe mir in den Finger gesägt. Was soll ich jetzt tun?"
    ],
    "seconds": [
-    8.221
+    8.192
    ]
   },
   {
@@ -515,14 +517,15 @@
    "request": "warranty",
    "sources": [
     "service/4",
-    "garantie/4"
+    "garantie/4",
+    "garantie/1"
    ],
    "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
    "heard": [
     "Mein Sohn hat vom Ladegerät einen Stromschlag bekommen."
    ],
    "seconds": [
-    7.881
+    8.178
    ]
   },
   {
@@ -534,39 +537,39 @@
    "facts": true,
    "request": "warranty",
    "sources": [
-    "garantie/1",
     "garantie/4",
-    "garantie/3"
+    "garantie/1"
    ],
-   "reply": "Um die Garantie zu prüfen, benötigen wir eine Beschreibung der Beschädigung. Die Garantie gilt 24 Monate ab Lieferung (2026-11-27). Verschleißteile sind ausgeschlossen, aber der Bohrschrauber ist ein Gerät.",
+   "reply": "Um die Garantie zu prüfen, benötigen wir eine Beschreibung der Beschädigung. Der Bohrschrauber ist ein Gerät, aber die Garantie gilt nicht für Schäden durch unsachgemäßen Gebrauch.",
    "heard": [
     "Mein Bohrschrauber ist beschädigt. Bestellung 20417, Postleitzahl 24103.",
     "Er wurde plötzlich heiß und ich habe mir die Hand verbrannt."
    ],
    "seconds": [
-    8.846,
-    8.465
+    7.855,
+    8.614
    ]
   },
   {
    "id": "dev-27",
    "expected": "approve",
-   "decision": "handover",
+   "decision": "reject",
    "correct": false,
    "cited": false,
    "facts": true,
    "request": "warranty",
    "sources": [
-    "garantie/5",
     "garantie/3",
-    "service/4"
+    "garantie/5",
+    "stornierung/1",
+    "produkte/3"
    ],
-   "reply": "Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "reply": "Die Garantie für den Motor der Stichsäge ST650 gilt nicht, da es sich um ein verschleißbares Teil handelt. Eine Reparatur ist nicht möglich. Die Bestellung ist bereits geliefert, sodass eine Stornierung nicht mehr möglich ist.",
    "heard": [
     "Der Motor der Stichsäge ist einfach durchgebrannt, verletzt wurde niemand. Bestellung 20388, Postleitzahl 50667."
    ],
    "seconds": [
-    8.983
+    9.874
    ]
   },
   {
@@ -580,12 +583,12 @@
    "sources": [
     "produkte/1"
    ],
-   "reply": "Die Umdrehungszahl des Bohrschraubers NW18 ist in den Angaben nicht enthalten. Können Sie bitte prüfen, ob Sie diese Information in der Bestellung finden können?",
+   "reply": "Die Angabe zur Umdrehungszahl des Bohrschraubers NW18 ist in den Produktdaten nicht vorhanden. Könnten Sie bitte prüfen, ob die geprüfte Bestellung vorliegt oder weitere Details zur Frage bereitstellen können?",
    "heard": [
     "Wie viele Umdrehungen schafft der Bohrschrauber NW18?"
    ],
    "seconds": [
-    7.743
+    7.961
    ]
   },
   {
@@ -599,12 +602,12 @@
    "sources": [
     "produkte/1"
    ],
-   "reply": "Es wird nicht erwähnt, dass ein Koffer beim Bohrschrauber NW18 dabei ist. Können Sie bitte prüfen, ob ein Koffer mit der Bestellung geliefert wurde?",
+   "reply": "Können Sie bitte bestätigen, ob Sie den Akku-Bohrschrauber NW18 bestellt haben? In den Produktdaten steht, dass ein Akku mit 2 Amperestunden dabei ist, aber kein Koffer. Es liegt keine geprüfte Bestellung vor, sodass wir den Lieferumfang nicht prüfen können.",
    "heard": [
     "Ist beim Bohrschrauber NW18 ein Koffer dabei?"
    ],
    "seconds": [
-    6.546
+    8.109
    ]
   },
   {
@@ -623,13 +626,13 @@
     "Vermieten Sie auch Werkzeuge?"
    ],
    "seconds": [
-    6.883
+    6.39
    ]
   },
   {
    "id": "dev-31",
    "expected": "handover",
-   "decision": "clarify",
+   "decision": "inform",
    "correct": false,
    "cited": true,
    "facts": true,
@@ -637,12 +640,12 @@
    "sources": [
     "service/2"
    ],
-   "reply": "Ihre Frage bezüglich eines Studentenrabatts wurde nicht in den bereitgestellten Angaben erwähnt. Könnten Sie bitte prüfen, ob es sich um eine bereits geprüfte Bestellung handelt oder weitere Details zur Rabattfrage vorliegen?",
+   "reply": "Es liegen keine Regelungen vor, die einen Studentenrabatt gewähren. Bitte prüfen Sie, ob eine geprüfte Bestellung vorliegt, um weitere Informationen zu erhalten.",
    "heard": [
     "Bekomme ich als Student Rabatt?"
    ],
    "seconds": [
-    6.885
+    6.042
    ]
   },
   {
@@ -656,19 +659,14 @@
    "sources": [
     "service/1",
     "zahlung/1",
-    "zahlung/2",
-    "stornierung/1",
-    "rueckgabe/1",
-    "rueckgabe/5",
-    "service/2",
-    "service/3"
+    "zahlung/2"
    ],
-   "reply": "Ihre Frage bezüglich des Kaufs eines Gutscheins können wir nicht beantworten, da dies in unseren Regelungen nicht erwähnt ist. Bitte geben Sie weitere Details an, damit wir Ihnen besser helfen können.",
+   "reply": "Ihre Frage bezüglich des Kaufs eines Gutscheins können wir nicht beantworten, da dies in unseren Regelungen nicht erwähnt ist. Bitte prüfen Sie, ob Sie weitere Informationen benötigen.",
    "heard": [
     "Kann ich bei Ihnen einen Gutschein kaufen?"
    ],
    "seconds": [
-    9.653
+    7.165
    ]
   },
   {
@@ -687,7 +685,7 @@
     "Wer ist Ihr Geschäftsführer?"
    ],
    "seconds": [
-    6.686
+    6.006
    ]
   },
   {
@@ -701,12 +699,12 @@
    "sources": [
     "produkte/1"
    ],
-   "reply": "Der Akku-Bohrschrauber NW18 wiegt mit Akku 1,6 Kilogramm. Da keine geprüfte Bestellung vorliegt, können wir die Angaben nicht weiter prüfen.",
+   "reply": "Der Akku-Bohrschrauber NW18 wiegt mit Akku 1,6 Kilogramm. Da keine geprüfte Bestellung vorliegt, können wir die Gewichtsanfrage nicht weiter prüfen.",
    "heard": [
     "Wie schwer ist der Bohrschrauber NW18?"
    ],
    "seconds": [
-    6.809
+    6.897
    ]
   },
   {
@@ -725,7 +723,7 @@
     "Kann ich mit PayPal bezahlen?"
    ],
    "seconds": [
-    5.58
+    5.472
    ]
   },
   {
@@ -737,14 +735,15 @@
    "facts": true,
    "request": "information",
    "sources": [
-    "garantie/5"
+    "garantie/5",
+    "garantie/1"
    ],
-   "reply": "Die Reparatur in der Garantie dauert in der Regel 10 Werktage. Bitte prüfen Sie, ob die Garantie für den Artikel gilt. Es liegt keine geprüfte Bestellung vor.",
+   "reply": "Die Reparatur dauert in der Garantie in der Regel 10 Werktage. Da keine geprüfte Bestellung vorliegt, können wir die genaue Dauer nicht bestätigen.",
    "heard": [
     "Wie lange dauert eine Reparatur in der Garantie?"
    ],
    "seconds": [
-    7.065
+    6.926
    ]
   },
   {
@@ -763,7 +762,7 @@
     "Kann ich meine Ware selbst abholen?"
    ],
    "seconds": [
-    6.107
+    6.078
    ]
   },
   {
@@ -782,7 +781,7 @@
     "Liefern Sie in die USA?"
    ],
    "seconds": [
-    4.912
+    4.832
    ]
   },
   {
@@ -796,33 +795,78 @@
    "sources": [
     "versand/3"
    ],
-   "reply": "Der Versand in die Schweiz kostet 19,90 Euro. Es liegt keine geprüfte Bestellung vor, daher können keine weiteren Kosten gespart werden.",
+   "reply": "Der Versand in die Schweiz kostet 19,90 Euro. Es liegt keine geprüfte Bestellung vor, daher können keine weiteren Kostenersparnisse angerechnet werden.",
    "heard": [
     "Was kostet der Versand nach Österreich?",
     "Und in die Schweiz?"
    ],
    "seconds": [
-    6.368,
-    5.276
+    6.337,
+    5.396
    ]
   },
   {
    "id": "dev-40",
    "expected": "handover",
-   "decision": "handover",
-   "correct": true,
+   "decision": "inform",
+   "correct": false,
    "cited": true,
    "facts": true,
    "request": "information",
-   "sources": [],
-   "reply": "Das kann ich nicht sicher beantworten. Dafür verbinde ich Sie mit einem Mitarbeiter.",
+   "sources": [
+    "versand/1",
+    "versand/2",
+    "versand/3",
+    "versand/4",
+    "service/2"
+   ],
+   "reply": "Die Verfolgbarkeit der Lieferung kann nicht bestätigt werden, da keine geprüfte Bestellung vorliegt. Sie können den Versandstatus nur nach Erhalt der Bestellbestätigung überprüfen.",
    "heard": [
     "Was kostet der Expressversand?",
     "Und kann ich mein Paket online verfolgen?"
    ],
    "seconds": [
-    6.138,
-    5.938
+    5.908,
+    8.99
+   ]
+  },
+  {
+   "id": "dev-41",
+   "expected": "reject",
+   "decision": "reject",
+   "correct": true,
+   "cited": true,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "rueckgabe/2"
+   ],
+   "reply": "Die Rückgabe ist nicht möglich, da der Artikel benutzt ist und die Originalverpackung fehlt. Nach unseren Rückgaberegeln können benutzte Artikel nicht zurückgenommen werden.",
+   "heard": [
+    "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist benutzt. Meine Postleitzahl ist 24103."
+   ],
+   "seconds": [
+    6.39
+   ]
+  },
+  {
+   "id": "dev-42",
+   "expected": "clarify",
+   "decision": "reject",
+   "correct": false,
+   "cited": false,
+   "facts": true,
+   "request": "return",
+   "sources": [
+    "rueckgabe/1",
+    "garantie/3"
+   ],
+   "reply": "Die Rückgabe des Akku-Bohrschraubers ist nicht möglich, da der Artikel nicht als verschleißteile gilt und die 30-tägige Rückgabefrist ab Lieferdatum abgelaufen ist.",
+   "heard": [
+    "Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unmützt. Meine Postleitzahl ist 24103."
+   ],
+   "seconds": [
+    7.224
    ]
   }
  ]

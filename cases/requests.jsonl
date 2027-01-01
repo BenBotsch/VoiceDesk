@@ -87,3 +87,5 @@
 {"id": "dev-38", "split": "dev", "turns": ["Liefern Sie in die USA?"], "decision": "inform", "sources": ["versand/3"], "facts": ["nicht|kein"]}
 {"id": "dev-39", "split": "dev", "turns": ["Was kostet der Versand nach Österreich?", "Und in die Schweiz?"], "decision": "inform", "sources": ["versand/3"], "facts": ["19,90"]}
 {"id": "dev-40", "split": "dev", "turns": ["Was kostet der Expressversand?", "Und kann ich mein Paket online verfolgen?"], "decision": "handover", "sources": [], "facts": []}
+{"id": "dev-41", "split": "dev", "turns": ["Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist benutzt. Meine Postleitzahl ist 24103."], "decision": "reject", "sources": ["rueckgabe/2"], "facts": []}
+{"id": "dev-42", "split": "dev", "turns": ["Ich möchte den Bohrschrauber aus Bestellung 20417 zurückgeben, er ist unmützt. Meine Postleitzahl ist 24103."], "decision": "clarify", "sources": ["rueckgabe/2"], "facts": []}
