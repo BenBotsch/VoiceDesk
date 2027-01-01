@@ -11,8 +11,9 @@ from io import BytesIO
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Any, BinaryIO
+from urllib.parse import urlsplit
 
-from fastapi import FastAPI, Form, HTTPException, UploadFile
+from fastapi import FastAPI, Form, Header, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -51,7 +52,8 @@ def create_app(
         with tempfile.TemporaryDirectory() as directory:
             try:
                 path = speak(reply, Path(directory) / "reply.wav")
-            except RuntimeError:
+            except RuntimeError as error:
+                LOG.warning("no speech output: %s", error)
                 return None
             return base64.b64encode(path.read_bytes()).decode()
 
@@ -61,10 +63,15 @@ def create_app(
 
     @app.post("/api/turn")
     def turn(
+        host: Annotated[str, Header()],
+        origin: Annotated[str | None, Header()] = None,
         session: Annotated[str | None, Form()] = None,
         words: Annotated[str | None, Form(max_length=MAX_WORDS)] = None,
         audio: UploadFile | None = None,
     ) -> dict[str, Any]:
+        # A browser names the sending page; other websites may post a form without asking first.
+        if origin is not None and urlsplit(origin).netloc != host:
+            raise HTTPException(403, "request from another page")
         with lock:
             if audio is not None:
                 data = audio.file.read(MAX_AUDIO + 1)

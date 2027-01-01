@@ -74,7 +74,7 @@ def test_a_failed_model_is_reported_and_the_session_goes_on():
     assert model.prompts[-1].count("20455 und 80331") == 1
 
 
-def test_missing_voice_leaves_the_text():
+def test_missing_voice_leaves_the_text(caplog):
     def broken(text, path):
         raise RuntimeError("no piper")
 
@@ -82,3 +82,17 @@ def test_missing_voice_leaves_the_text():
     body = TestClient(app).post("/api/turn", data={"words": "20455, 80331"}).json()
     assert body["audio"] is None
     assert body["reply"]
+    assert "no piper" in caplog.text
+
+
+def test_only_the_own_page_may_send_a_turn(client):
+    def send(origin):
+        headers = {"origin": origin}
+        return client.post("/api/turn", data={"words": "Stornieren"}, headers=headers)
+
+    assert send("http://testserver").status_code == 200
+    for origin in ("http://example.org", "http://localhost:3000", "null"):
+        assert send(origin).status_code == 403
+    # The real page is served with a port, which belongs to its origin.
+    client.base_url = "http://127.0.0.1:8010"
+    assert send("http://127.0.0.1:8010").status_code == 200
