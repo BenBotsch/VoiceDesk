@@ -139,8 +139,8 @@ strong noise.
 | Decides | Input | Correct decision | 95 % interval | Wrongly approved | Expected section cited | Facts stated | Word error rate | Median per turn |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | rules | typed | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | – | 1.7 s |
-| rules | clean | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | 6.3% | 1.7 s |
-| rules | noisy | 26 of 49 (53%) | 39% to 66% | 0 of 41 | 26 of 26 | 8 of 8 | 32.1% | 1.7 s |
+| rules | clean | 47 of 49 (96%) | 86% to 99% | 0 of 41 | 46 of 47 | 11 of 11 | 6.3% | 2.2 s |
+| rules | noisy | 27 of 49 (55%) | 41% to 68% | 0 of 41 | 27 of 27 | 8 of 8 | 31.8% | 2.2 s |
 | model | typed | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 18 of 25 | 6 of 6 | – | 7.3 s |
 | model | clean | 25 of 49 (51%) | 37% to 64% | 3 of 41 | 19 of 25 | 6 of 6 | 6.3% | 7.1 s |
 | model | noisy | 14 of 49 (29%) | 18% to 42% | 2 of 41 | 9 of 14 | 3 of 3 | 31.8% | 6.7 s |
@@ -167,8 +167,8 @@ every wrong decision.
 
 ### How it was measured
 
-`cases/requests.jsonl` holds 89 requests with the expected decision, the section behind it and, for
-questions, the facts the reply must contain. Prompts and rules were tuned on 40 of them. The other
+`cases/requests.jsonl` holds 91 requests with the expected decision, the section behind it and, for
+questions, the facts the reply must contain. Prompts and rules were tuned on 42 of them. The other
 49 form the test set. They were written before the first run.
 
 Three checks came later, and the idea for each came from a test case. An earlier noisy run approved a
